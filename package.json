@@ -1,0 +1,27 @@
+{
+  "name": "cs-hub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+      "dev": "concurrently -n \"FRONTEND,BACKEND\" -c \"cyan,green\" \"npm run dev:frontend\" \"npm run dev:backend\"",
+      "dev:frontend": "npm --prefix frontend run dev",
+      "dev:backend": "cd backend && .venv\\Scripts\\uvicorn app.main:app --reload --port 8080",
+      "build": "npm --prefix frontend run build"
+    },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sashokpilipok7/cs-hub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sashokpilipok7/cs-hub/issues"
+  },
+  "homepage": "https://github.com/sashokpilipok7/cs-hub#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

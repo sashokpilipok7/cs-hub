@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Environment & Vercel
+.env
+.env*.local
+.vercel
+
+#lock files
+package-lock.json
