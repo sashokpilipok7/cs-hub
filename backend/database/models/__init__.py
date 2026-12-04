@@ -1,1 +1,1 @@
-from database.models.members import MemberModel
+from database.models.members import MemberModel, UserRoleModel

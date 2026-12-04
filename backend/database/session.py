@@ -11,19 +11,19 @@ from config import get_settings
 settings = get_settings()
 
 POSTGRESQL_DATABASE_URL = (
-    f"postgresql+asyncpg://{settings.POSTGRES_USER}.rgryrvvndpafpljtjnti:{settings.POSTGRES_PASSWORD}@"
+    f"postgresql+asyncpg://{settings.POSTGRES_USER}:{settings.POSTGRES_PASSWORD}@"
     f"{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DB}"
 )
-
-print(POSTGRESQL_DATABASE_URL, 'POSTGRESQL_DATABASE_URL')
 
 class Base(DeclarativeBase):
     pass
 
-
-postgresql_engine = create_async_engine(POSTGRESQL_DATABASE_URL, echo=False,
-                                        poolclass=NullPool,
-                                        connect_args={"ssl": "require", "statement_cache_size": 0},)
+postgresql_engine = create_async_engine(
+    POSTGRESQL_DATABASE_URL,
+    echo=False,
+    poolclass=NullPool,
+    connect_args={"ssl": "require", "statement_cache_size": 0},
+)
 AsyncPostgresqlSessionLocal = sessionmaker(  # type: ignore
     bind=postgresql_engine,
     class_=AsyncSession,

@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
-
+from sqlalchemy import select
 
 from database import get_db
 from database.models import MemberModel
@@ -24,8 +24,7 @@ app.add_middleware(
 
 @app.get("/health")
 async def health_check(db: AsyncSession = Depends(get_db)):
-    member = MemberModel(full_name="Sasha Pylypenko", email="sashapylypenko.pov@gmail.com",
-                         birth_date="1999-01-01", cover_image_url="https://example.com/cover.jpg", role_id=1)
-    db.add(member)
-    await db.commit()
+    members = await db.scalars(select(MemberModel))
+    members = members.all()
+    print(members, "members")
     return {"status": "ok"}
