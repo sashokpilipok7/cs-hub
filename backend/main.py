@@ -1,5 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.ext.asyncio import AsyncSession
+
+
+from database import get_db
 
 app = FastAPI(
     title="Next.js + FastAPI",
@@ -17,5 +21,5 @@ app.add_middleware(
 )
 
 @app.get("/health")
-def health_check():
+def health_check(db: AsyncSession = Depends(get_db)):
     return {"status": "ok"}
