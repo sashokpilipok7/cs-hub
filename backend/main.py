@@ -27,4 +27,4 @@ async def health_check(db: AsyncSession = Depends(get_db)):
     members = await db.scalars(select(MemberModel))
     members = members.all()
     print(members, "members")
-    return {"status": "ok"}
+    return {"status": "ok", "members": members}
