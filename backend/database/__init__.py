@@ -1,3 +1,4 @@
 from database.session import (
-    get_postgresql_db as get_db
+    get_postgresql_db as get_db,
+    Base
 )

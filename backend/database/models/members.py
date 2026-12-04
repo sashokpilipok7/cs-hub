@@ -45,8 +45,8 @@ class UserRoleModel(Base):
 class MemberModel(Base):
     __tablename__ = "members"
 
-    id = Column(Integer, primary_key=True, index=True)
-    full_name = Column(String(100), nullable=False)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    full_name: Mapped[str] = mapped_column(String(100), nullable=False)
     email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     birth_date: Mapped[Optional[date]] = mapped_column(Date, nullable=False)
     join_date: Mapped[datetime] = mapped_column(
