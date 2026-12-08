@@ -12,8 +12,9 @@ from sqlalchemy import (
     func,
     Text,
     Date,
-    UniqueConstraint
-
+    UniqueConstraint,
+    Table,
+    Column,
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -24,39 +25,15 @@ from sqlalchemy.orm import (
 
 from database import Base
 
+from .projects import SkillModel
+from .member_parts import MemberRoleModel, MemberStatusModel, MemberPublicationModel
 
-class MemberRoleEnum(str, enum.Enum):
-    MEMBER = "member"
-    MENTOR = "mentor"
-    MANAGER = "manager"
-
-class MemberStatusEnum(str, enum.Enum):
-    ACTIVE = "active"
-    GRADUATE = "graduate"
-    INACTIVE = "inactive"
-
-
-class MemberRoleModel(Base):
-    __tablename__ = "member_roles"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[MemberRoleEnum] = mapped_column(Enum(MemberRoleEnum), nullable=False, unique=True)
-
-    members: Mapped[List["MemberModel"]] = relationship("MemberModel", back_populates="roles")
-
-    def __repr__(self):
-        return f"<MemberRoleModel(id={self.id}, name={self.name})>"
-
-class MemberStatusModel(Base):
-    __tablename__ = "member_statuses"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[MemberStatusEnum] = mapped_column(Enum(MemberStatusEnum), nullable=False, unique=True)
-
-    members: Mapped[List["MemberModel"]] = relationship("MemberModel", back_populates="statuses")
-
-    def __repr__(self):
-        return f"<MemberStatusModel(id={self.id}, name={self.name})>"
+member_skills_table = Table(
+    "member_skills",
+    Base.metadata,
+    Column("member_id", ForeignKey("members.id")),
+    Column("skill_id", ForeignKey("skills.id")),
+)
 
 class MemberModel(Base):
     __tablename__ = "members"
@@ -74,6 +51,8 @@ class MemberModel(Base):
     roles: Mapped["MemberRoleModel"] = relationship("MemberRoleModel", back_populates="members")
     status_id: Mapped[int] = mapped_column(ForeignKey("member_statuses.id", ondelete="CASCADE"), nullable=True)
     statuses: Mapped["MemberStatusModel"] = relationship("MemberStatusModel", back_populates="members")
+    publications: Mapped["MemberPublicationModel"] = relationship("MemberPublicationModel", back_populates="members")
+    skills: Mapped[List["SkillModel"]] = relationship(secondary=member_skills_table)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
