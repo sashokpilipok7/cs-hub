@@ -25,7 +25,7 @@ from sqlalchemy.orm import (
 
 from database import Base
 
-from .projects import SkillModel
+from .projects import SkillModel, LanguageLevelEnum, LanguageModel, ProjectModel
 from .member_parts import MemberRoleModel, MemberStatusModel, MemberPublicationModel
 
 member_skills_table = Table(
@@ -33,6 +33,21 @@ member_skills_table = Table(
     Base.metadata,
     Column("member_id", ForeignKey("members.id")),
     Column("skill_id", ForeignKey("skills.id")),
+)
+
+member_languages_table = Table(
+    "member_languages",
+    Base.metadata,
+    Column("member_id", ForeignKey("members.id")),
+    Column("language_id", ForeignKey("languages.id")),
+    Column("language_level", Enum(LanguageLevelEnum)),
+)
+
+member_projects_table = Table(
+    "member_projects",
+    Base.metadata,
+    Column("member_id", ForeignKey("members.id")),
+    Column("project_id", ForeignKey("projects.id")),
 )
 
 class MemberModel(Base):
@@ -53,6 +68,9 @@ class MemberModel(Base):
     statuses: Mapped["MemberStatusModel"] = relationship("MemberStatusModel", back_populates="members")
     publications: Mapped["MemberPublicationModel"] = relationship("MemberPublicationModel", back_populates="members")
     skills: Mapped[List["SkillModel"]] = relationship(secondary=member_skills_table)
+    languages: Mapped[List["LanguageModel"]] = relationship(secondary=member_languages_table)
+    projects: Mapped[List["ProjectModel"]] = relationship(secondary=member_projects_table)
+
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
