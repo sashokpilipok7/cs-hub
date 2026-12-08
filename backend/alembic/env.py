@@ -4,7 +4,7 @@ from database import sync_postgresql_engine
 from database import Base
 
 # My custom tables
-from database.models import MemberModel, UserRoleModel
+from database.models import MemberModel, MemberRoleModel, MemberStatusModel
 
 
 from alembic import context

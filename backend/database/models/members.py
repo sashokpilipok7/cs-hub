@@ -13,6 +13,7 @@ from sqlalchemy import (
     Text,
     Date,
     UniqueConstraint
+
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -24,23 +25,38 @@ from sqlalchemy.orm import (
 from database import Base
 
 
-class UserRoleEnum(str, enum.Enum):
+class MemberRoleEnum(str, enum.Enum):
     MEMBER = "member"
     MENTOR = "mentor"
     MANAGER = "manager"
 
+class MemberStatusEnum(str, enum.Enum):
+    ACTIVE = "active"
+    GRADUATE = "graduate"
+    INACTIVE = "inactive"
 
-class UserRoleModel(Base):
+
+class MemberRoleModel(Base):
     __tablename__ = "member_roles"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[UserRoleEnum] = mapped_column(Enum(UserRoleEnum), nullable=False, unique=True)
+    name: Mapped[MemberRoleEnum] = mapped_column(Enum(MemberRoleEnum), nullable=False, unique=True)
 
     members: Mapped[List["MemberModel"]] = relationship("MemberModel", back_populates="roles")
 
     def __repr__(self):
-        return f"<UserRoleModel(id={self.id}, name={self.name})>"
+        return f"<MemberRoleModel(id={self.id}, name={self.name})>"
 
+class MemberStatusModel(Base):
+    __tablename__ = "member_statuses"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[MemberStatusEnum] = mapped_column(Enum(MemberStatusEnum), nullable=False, unique=True)
+
+    members: Mapped[List["MemberModel"]] = relationship("MemberModel", back_populates="statuses")
+
+    def __repr__(self):
+        return f"<MemberStatusModel(id={self.id}, name={self.name})>"
 
 class MemberModel(Base):
     __tablename__ = "members"
@@ -55,7 +71,9 @@ class MemberModel(Base):
     cover_image_url: Mapped[str] = mapped_column(String(255), nullable=False)
 
     role_id: Mapped[int] = mapped_column(ForeignKey("member_roles.id", ondelete="CASCADE"), nullable=False)
-    roles: Mapped["UserRoleModel"] = relationship("UserRoleModel", back_populates="members")
+    roles: Mapped["MemberRoleModel"] = relationship("MemberRoleModel", back_populates="members")
+    status_id: Mapped[int] = mapped_column(ForeignKey("member_statuses.id", ondelete="CASCADE"), nullable=True)
+    statuses: Mapped["MemberStatusModel"] = relationship("MemberStatusModel", back_populates="members")
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
