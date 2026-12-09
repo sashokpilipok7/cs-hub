@@ -60,8 +60,12 @@ class MemberPublicationModel(Base):
     __tablename__ = "member_publications"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    title: Mapped[String] = mapped_column(String(255), nullable=False, unique=True)
-    url: Mapped[String] = mapped_column(String(255), nullable=False, unique=True)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    url: Mapped[str] = mapped_column(String(500), nullable=False)
 
-    member_id: Mapped[int] = mapped_column(ForeignKey("members.id"), nullable=False)
-    members: Mapped["MemberModel"] = relationship("MemberModel", back_populates="publications")
+    member_id: Mapped[int] = mapped_column(ForeignKey("members.id", ondelete="CASCADE"), nullable=False)
+    member: Mapped["MemberModel"] = relationship("MemberModel", back_populates="publications")
+
+    __table_args__ = (
+        UniqueConstraint("member_id", "url", name="uniq_member_publications_member_id_url"),
+    )
