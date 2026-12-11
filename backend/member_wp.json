@@ -1,0 +1,1321 @@
+[
+    {
+        "id": 160,
+        "date": "2026-07-21T17:53:32",
+        "date_gmt": "2026-07-21T14:53:32",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=160"
+        },
+        "modified": "2026-07-21T17:53:32",
+        "modified_gmt": "2026-07-21T14:53:32",
+        "slug": "%d0%b1%d1%96%d0%bb%d0%b8%d0%ba-%d1%8f%d1%80%d0%be%d1%81%d0%bb%d0%b0%d0%b2",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%b1%d1%96%d0%bb%d0%b8%d0%ba-%d1%8f%d1%80%d0%be%d1%81%d0%bb%d0%b0%d0%b2/",
+        "title": {
+            "rendered": "Білик Ярослав"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Студент, який останнім часом зосереджений на <strong>веброзробці</strong> та адмініструванні сайтів.<br>Маю досвід роботи з SEO-оптимізацією та системами управління базами даних (MySQL). Володію базовими навичками розробки на Python та C#.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-160",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "25.08.2005",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.09.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/bilyk.jpg",
+            "skills_hard": "HTML, CSS, JavaScript, Python, C#, MySQL, SEO, Git, VSCode",
+            "skills_soft": "стресостійкість, швидке навчання, пунктуальність, самостійність, командна робота",
+            "languages": "Українська, native / Англійська, intermediate",
+            "publications": "",
+            "member_projects": "welcome-web, Х"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Студент, який останнім часом зосереджений на <strong>веброзробці</strong> та адмініструванні сайтів.<br>Маю досвід роботи з SEO-оптимізацією та системами управління базами даних (MySQL). Володію базовими навичками розробки на Python та C#.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Студент, який останнім часом зосереджений на <strong>веброзробці</strong> та адмініструванні сайтів.<br>Маю досвід роботи з SEO-оптимізацією та системами управління базами даних (MySQL). Володію базовими навичками розробки на Python та C#.</p>\n",
+                "innerContent": [
+                    "\n<p>Студент, який останнім часом зосереджений на <strong>веброзробці</strong> та адмініструванні сайтів.<br>Маю досвід роботи з SEO-оптимізацією та системами управління базами даних (MySQL). Володію базовими навичками розробки на Python та C#.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Студент, який останнім часом зосереджений на <strong>веброзробці</strong> та адмініструванні сайтів.<br>Маю досвід роботи з SEO-оптимізацією та системами управління базами даних (MySQL). Володію базовими навичками розробки на Python та C#.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/160",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=160"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 158,
+        "date": "2026-07-21T17:42:25",
+        "date_gmt": "2026-07-21T14:42:25",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=158"
+        },
+        "modified": "2026-07-21T17:42:26",
+        "modified_gmt": "2026-07-21T14:42:26",
+        "slug": "%d0%b3%d1%83%d0%bc%d0%b5%d0%bb%d1%8c%d0%bd%d0%b8%d0%ba-%d0%b0%d0%bd%d0%b0%d1%82%d0%be%d0%bb%d1%96%d0%b9",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%b3%d1%83%d0%bc%d0%b5%d0%bb%d1%8c%d0%bd%d0%b8%d0%ba-%d0%b0%d0%bd%d0%b0%d1%82%d0%be%d0%bb%d1%96%d0%b9/",
+        "title": {
+            "rendered": "Гумельник Анатолій"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Маю досвід роботи з інструментами для розробки <strong>Git, VS Code та PyCharm</strong>.<br>Вмію працювати з базами даних (SQLite, Firebase) та об&#8217;єктно-орієнтованими мовами програмування, такими як Python, C++, C# та Dart. Також маю досвід розробки вебпроєктів на основі Angular з використанням CSS-фреймворку Bulma.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-158",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "06.07.2004",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.09.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Humelnyk-scaled.jpg",
+            "skills_hard": "Python, C++, JavaScript, C#, Dart, SQLite, Firebase, Git, VS Code, PyCharm, Angular, Bulma",
+            "skills_soft": "тайм-менеджмент, здатність до швидкого навчання, відповідальність",
+            "languages": "Українська, native / Англійська, pre-intermediate",
+            "publications": "",
+            "member_projects": "Nexus, 2 / flutter-nest, 5"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Маю досвід роботи з інструментами для розробки <strong>Git, VS Code та PyCharm</strong>.<br>Вмію працювати з базами даних (SQLite, Firebase) та об'єктно-орієнтованими мовами програмування, такими як Python, C++, C# та Dart. Також маю досвід розробки вебпроєктів на основі Angular з використанням CSS-фреймворку Bulma.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Маю досвід роботи з інструментами для розробки <strong>Git, VS Code та PyCharm</strong>.<br>Вмію працювати з базами даних (SQLite, Firebase) та об'єктно-орієнтованими мовами програмування, такими як Python, C++, C# та Dart. Також маю досвід розробки вебпроєктів на основі Angular з використанням CSS-фреймворку Bulma.</p>\n",
+                "innerContent": [
+                    "\n<p>Маю досвід роботи з інструментами для розробки <strong>Git, VS Code та PyCharm</strong>.<br>Вмію працювати з базами даних (SQLite, Firebase) та об'єктно-орієнтованими мовами програмування, такими як Python, C++, C# та Dart. Також маю досвід розробки вебпроєктів на основі Angular з використанням CSS-фреймворку Bulma.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Маю досвід роботи з інструментами для розробки <strong>Git, VS Code та PyCharm</strong>.<br>Вмію працювати з базами даних (SQLite, Firebase) та об'єктно-орієнтованими мовами програмування, такими як Python, C++, C# та Dart. Також маю досвід розробки вебпроєктів на основі Angular з використанням CSS-фреймворку Bulma.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/158",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=158"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 156,
+        "date": "2026-07-21T17:37:02",
+        "date_gmt": "2026-07-21T14:37:02",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=156"
+        },
+        "modified": "2026-07-21T17:37:03",
+        "modified_gmt": "2026-07-21T14:37:03",
+        "slug": "%d1%88%d0%b5%d1%80%d0%b5%d0%bf%d0%b5%d1%80%d0%b0-%d0%be%d0%bb%d0%b5%d0%ba%d1%81%d0%b0%d0%bd%d0%b4%d1%80%d0%b0",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d1%88%d0%b5%d1%80%d0%b5%d0%bf%d0%b5%d1%80%d0%b0-%d0%be%d0%bb%d0%b5%d0%ba%d1%81%d0%b0%d0%bd%d0%b4%d1%80%d0%b0/",
+        "title": {
+            "rendered": "Шерепера Олександра"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Студентка, чий основний фокус наразі — <strong>Data Analytics</strong>. Працюю з базами даних, аналізом у Google Sheets та візуалізацією в BI-інструментах.<br>Маю досвід роботи з дизайном у Figma та 3D-моделюванням у Blender. Також володію основами розробки на C++ та Python.</p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-156",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "05.09.2007",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.06.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Sherepera.jpg",
+            "skills_hard": "Data Analytics, PowerBI, Figma, Blender, Python, C++, 1C, Git, Visual Studio Code, Google Sheets",
+            "skills_soft": "урівноваженість, комунікабельність, аналітичне мислення, командна робота,",
+            "languages": "Українська, native / Англійська, pre-intermediate",
+            "publications": "Візуалізація графових алгоритмів у програмних середовищах, https://fizmat.kpnu.edu.ua/wp-content/uploads/2025/12/visnyk-18-2025-15-12-2025.pdf",
+            "member_projects": "welcome-web, X"
+        },
+        "has_blocks": true,
+        "block_data": [
+            {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Студентка, чий основний фокус наразі — <strong>Data Analytics</strong>. Працюю з базами даних, аналізом у Google Sheets та візуалізацією в BI-інструментах.<br>Маю досвід роботи з дизайном у Figma та 3D-моделюванням у Blender. Також володію основами розробки на C++ та Python.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Студентка, чий основний фокус наразі — <strong>Data Analytics</strong>. Працюю з базами даних, аналізом у Google Sheets та візуалізацією в BI-інструментах.<br>Маю досвід роботи з дизайном у Figma та 3D-моделюванням у Blender. Також володію основами розробки на C++ та Python.</p>\n",
+                "innerContent": [
+                    "\n<p>Студентка, чий основний фокус наразі — <strong>Data Analytics</strong>. Працюю з базами даних, аналізом у Google Sheets та візуалізацією в BI-інструментах.<br>Маю досвід роботи з дизайном у Figma та 3D-моделюванням у Blender. Також володію основами розробки на C++ та Python.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Студентка, чий основний фокус наразі — <strong>Data Analytics</strong>. Працюю з базами даних, аналізом у Google Sheets та візуалізацією в BI-інструментах.<br>Маю досвід роботи з дизайном у Figma та 3D-моделюванням у Blender. Також володію основами розробки на C++ та Python.</p>\n"
+            }
+        ],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/156",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=156"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 154,
+        "date": "2026-07-21T17:14:08",
+        "date_gmt": "2026-07-21T14:14:08",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=154"
+        },
+        "modified": "2026-07-21T17:14:08",
+        "modified_gmt": "2026-07-21T14:14:08",
+        "slug": "%d0%b1%d1%96%d0%bb%d0%be%d1%83%d1%81-%d1%96%d0%bb%d0%bb%d1%8f",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%b1%d1%96%d0%bb%d0%be%d1%83%d1%81-%d1%96%d0%bb%d0%bb%d1%8f/",
+        "title": {
+            "rendered": "Білоус Ілля"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\"><strong>Unity Game Developer</strong>, що спеціалізується на розробці ігрових механік та внутрішніх систем гри.<br>Маю досвід створення бойових систем, логіки персонажа та UI-інтерфейсів. Працюю з архітектурою проєктів, застосовую принципи чистого коду та оптимізації. Захоплююся розробкою 2D/3D ігор та побудовою масштабованих ігрових систем.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-154",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "05.11.2005",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.10.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Bilous.jpg",
+            "skills_hard": "Unity, C#, OOP, SOLID, ScriptableObjects, UI (UGUI), Animation Controller, Physics System, Git, Coroutine, Input System, AI (Basic), JSON Serialization, Performance Optimization",
+            "skills_soft": "аналітичне мислення, відповідальність, командна робота, самостійність, швидке навчання",
+            "languages": "Українська, native / Англійська, intermediate",
+            "publications": "",
+            "member_projects": "math-guest, X"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "<strong>Unity Game Developer</strong>, що спеціалізується на розробці ігрових механік та внутрішніх систем гри.<br>Маю досвід створення бойових систем, логіки персонажа та UI-інтерфейсів. Працюю з архітектурою проєктів, застосовую принципи чистого коду та оптимізації. Захоплююся розробкою 2D/3D ігор та побудовою масштабованих ігрових систем.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p><strong>Unity Game Developer</strong>, що спеціалізується на розробці ігрових механік та внутрішніх систем гри.<br>Маю досвід створення бойових систем, логіки персонажа та UI-інтерфейсів. Працюю з архітектурою проєктів, застосовую принципи чистого коду та оптимізації. Захоплююся розробкою 2D/3D ігор та побудовою масштабованих ігрових систем.</p>\n",
+                "innerContent": [
+                    "\n<p><strong>Unity Game Developer</strong>, що спеціалізується на розробці ігрових механік та внутрішніх систем гри.<br>Маю досвід створення бойових систем, логіки персонажа та UI-інтерфейсів. Працюю з архітектурою проєктів, застосовую принципи чистого коду та оптимізації. Захоплююся розробкою 2D/3D ігор та побудовою масштабованих ігрових систем.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"><strong>Unity Game Developer</strong>, що спеціалізується на розробці ігрових механік та внутрішніх систем гри.<br>Маю досвід створення бойових систем, логіки персонажа та UI-інтерфейсів. Працюю з архітектурою проєктів, застосовую принципи чистого коду та оптимізації. Захоплююся розробкою 2D/3D ігор та побудовою масштабованих ігрових систем.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/154",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=154"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 152,
+        "date": "2026-07-21T17:02:05",
+        "date_gmt": "2026-07-21T14:02:05",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=152"
+        },
+        "modified": "2026-07-21T17:02:05",
+        "modified_gmt": "2026-07-21T14:02:05",
+        "slug": "%d0%bc%d0%b0%d0%ba%d1%83%d1%88-%d0%b2%d0%b0%d0%bb%d0%b5%d1%80%d1%96%d1%8f",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%bc%d0%b0%d0%ba%d1%83%d1%88-%d0%b2%d0%b0%d0%bb%d0%b5%d1%80%d1%96%d1%8f/",
+        "title": {
+            "rendered": "Макуш Валерія"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Студентка, що спеціалізується на <strong>розробці гібридної архітектури систем</strong> та створенні no-code рішень.<br>Маю практичний досвід роботи з Angular та Bulma у вебпроєктах. Окремий напрямок моєї діяльності — аналіз даних та побудова аналітичних дашбордів для візуалізації бізнес-процесів та прийняття рішень на основі даних.</p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-152",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "20.07.2005",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.09.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Makush-scaled.jpg",
+            "skills_hard": "C++, C#, Dart, Flutter, MySQL, Git, VS Code, Angular, Bulma, Google AppSheet",
+            "skills_soft": "аналітичне мислення, робота в команді, тайм-менеджмент, комунікабельність",
+            "languages": "Українська, native /  Англійська, intermediate",
+            "publications": "",
+            "member_projects": "Nexus, 2 / legacy, 6"
+        },
+        "has_blocks": true,
+        "block_data": [
+            {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Студентка, що спеціалізується на <strong>розробці гібридної архітектури систем</strong> та створенні no-code рішень.<br>Маю практичний досвід роботи з Angular та Bulma у вебпроєктах. Окремий напрямок моєї діяльності — аналіз даних та побудова аналітичних дашбордів для візуалізації бізнес-процесів та прийняття рішень на основі даних.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Студентка, що спеціалізується на <strong>розробці гібридної архітектури систем</strong> та створенні no-code рішень.<br>Маю практичний досвід роботи з Angular та Bulma у вебпроєктах. Окремий напрямок моєї діяльності — аналіз даних та побудова аналітичних дашбордів для візуалізації бізнес-процесів та прийняття рішень на основі даних.</p>\n",
+                "innerContent": [
+                    "\n<p>Студентка, що спеціалізується на <strong>розробці гібридної архітектури систем</strong> та створенні no-code рішень.<br>Маю практичний досвід роботи з Angular та Bulma у вебпроєктах. Окремий напрямок моєї діяльності — аналіз даних та побудова аналітичних дашбордів для візуалізації бізнес-процесів та прийняття рішень на основі даних.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Студентка, що спеціалізується на <strong>розробці гібридної архітектури систем</strong> та створенні no-code рішень.<br>Маю практичний досвід роботи з Angular та Bulma у вебпроєктах. Окремий напрямок моєї діяльності — аналіз даних та побудова аналітичних дашбордів для візуалізації бізнес-процесів та прийняття рішень на основі даних.</p>\n"
+            }
+        ],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/152",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=152"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 150,
+        "date": "2026-07-21T16:51:53",
+        "date_gmt": "2026-07-21T13:51:53",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=150"
+        },
+        "modified": "2026-07-21T16:52:13",
+        "modified_gmt": "2026-07-21T13:52:13",
+        "slug": "%d0%b2%d0%b0%d0%bb%d1%8c%d1%86%d0%b5%d1%80-%d0%b2%d0%b0%d0%b4%d0%b8%d0%bc",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%b2%d0%b0%d0%bb%d1%8c%d1%86%d0%b5%d1%80-%d0%b2%d0%b0%d0%b4%d0%b8%d0%bc/",
+        "title": {
+            "rendered": "Вальцер Вадим"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Frontend-розробник, який спеціалізується на створенні сучасних вебзастосунків з використанням <strong>React, Angular та Next.js</strong>.<br>Маю досвід інтеграції <strong>LLM API</strong> для інтелектуальної обробки даних, а також навички роботи з Python (FastAPI), PostgreSQL та ігровим рушієм Unity.<br>Зосереджений на розробці інтуїтивно зрозумілих інтерфейсів та пошуку оптимальних технічних рішень для складних завдань.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-150",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "27.03.2005",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "01.10.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Valtser.jpg",
+            "skills_hard": "JavaScript, TypeScript, React, Next.js, Angular, Tailwind CSS, Python, LLM API Integration, Git, FastAPI, PostgreSQL, Unity (2D)",
+            "skills_soft": "Здатність швидко навчатися, Problem-solving, Адаптивність, Робота в команді, Тайм-менеджмент",
+            "languages": "Українська, native / Англійська, pre-intermediate",
+            "publications": "",
+            "member_projects": "Youth Insights Analytics, Х"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Frontend-розробник, який спеціалізується на створенні сучасних вебзастосунків з використанням <strong>React, Angular та Next.js</strong>.<br>Маю досвід інтеграції <strong>LLM API</strong> для інтелектуальної обробки даних, а також навички роботи з Python (FastAPI), PostgreSQL та ігровим рушієм Unity.<br>Зосереджений на розробці інтуїтивно зрозумілих інтерфейсів та пошуку оптимальних технічних рішень для складних завдань.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Frontend-розробник, який спеціалізується на створенні сучасних вебзастосунків з використанням <strong>React, Angular та Next.js</strong>.<br>Маю досвід інтеграції <strong>LLM API</strong> для інтелектуальної обробки даних, а також навички роботи з Python (FastAPI), PostgreSQL та ігровим рушієм Unity.<br>Зосереджений на розробці інтуїтивно зрозумілих інтерфейсів та пошуку оптимальних технічних рішень для складних завдань.</p>\n",
+                "innerContent": [
+                    "\n<p>Frontend-розробник, який спеціалізується на створенні сучасних вебзастосунків з використанням <strong>React, Angular та Next.js</strong>.<br>Маю досвід інтеграції <strong>LLM API</strong> для інтелектуальної обробки даних, а також навички роботи з Python (FastAPI), PostgreSQL та ігровим рушієм Unity.<br>Зосереджений на розробці інтуїтивно зрозумілих інтерфейсів та пошуку оптимальних технічних рішень для складних завдань.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Frontend-розробник, який спеціалізується на створенні сучасних вебзастосунків з використанням <strong>React, Angular та Next.js</strong>.<br>Маю досвід інтеграції <strong>LLM API</strong> для інтелектуальної обробки даних, а також навички роботи з Python (FastAPI), PostgreSQL та ігровим рушієм Unity.<br>Зосереджений на розробці інтуїтивно зрозумілих інтерфейсів та пошуку оптимальних технічних рішень для складних завдань.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/150",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=150"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 148,
+        "date": "2026-07-21T16:47:52",
+        "date_gmt": "2026-07-21T13:47:52",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=148"
+        },
+        "modified": "2026-07-21T16:47:52",
+        "modified_gmt": "2026-07-21T13:47:52",
+        "slug": "%d0%b4%d0%b5%d0%bc%d1%87%d0%b5%d0%bd%d0%ba%d0%be-%d0%b4%d0%bc%d0%b8%d1%82%d1%80%d0%be",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%b4%d0%b5%d0%bc%d1%87%d0%b5%d0%bd%d0%ba%d0%be-%d0%b4%d0%bc%d0%b8%d1%82%d1%80%d0%be/",
+        "title": {
+            "rendered": "Демченко Дмитро"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Студент 4-го курсу спеціальності <strong>«Комп&#8217;ютерні науки»</strong>.<br>Вмію працювати з проєктами на основі Angular та React. Був досвід роботи з парсингом сторінок на Python та використанням бази даних MongoDB. Останнім часом цікавлюсь Frontend розробкою з використанням Tailwind CSS. Улюблена фіча – інтеграція ШІ для обробки даних. Розумію ризики та відповідальність за наслідки, оцінюю варіанти та уникаю поспіху.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-148",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "07.01.2005",
+            "role": "Студент",
+            "status": "Активний",
+            "degree": "Здобуває ОКР Бакалавра з компʼютерних наук та інформаційних технологій",
+            "join_date": "30.10.2025",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Demchenko.jpeg",
+            "skills_hard": "Python, FastAPI, MongoDB, Git, HTML, CSS, Tailwind, React, Angular",
+            "skills_soft": "спокій, усвідомленість, розважливість",
+            "languages": "Українська, native / Англійська, intermediate",
+            "publications": "",
+            "member_projects": "Nexus, 2 / youth-pulse, 4"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Студент 4-го курсу спеціальності <strong>«Комп'ютерні науки»</strong>.<br>Вмію працювати з проєктами на основі Angular та React. Був досвід роботи з парсингом сторінок на Python та використанням бази даних MongoDB. Останнім часом цікавлюсь Frontend розробкою з використанням Tailwind CSS. Улюблена фіча – інтеграція ШІ для обробки даних. Розумію ризики та відповідальність за наслідки, оцінюю варіанти та уникаю поспіху.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Студент 4-го курсу спеціальності <strong>«Комп'ютерні науки»</strong>.<br>Вмію працювати з проєктами на основі Angular та React. Був досвід роботи з парсингом сторінок на Python та використанням бази даних MongoDB. Останнім часом цікавлюсь Frontend розробкою з використанням Tailwind CSS. Улюблена фіча – інтеграція ШІ для обробки даних. Розумію ризики та відповідальність за наслідки, оцінюю варіанти та уникаю поспіху.</p>\n",
+                "innerContent": [
+                    "\n<p>Студент 4-го курсу спеціальності <strong>«Комп'ютерні науки»</strong>.<br>Вмію працювати з проєктами на основі Angular та React. Був досвід роботи з парсингом сторінок на Python та використанням бази даних MongoDB. Останнім часом цікавлюсь Frontend розробкою з використанням Tailwind CSS. Улюблена фіча – інтеграція ШІ для обробки даних. Розумію ризики та відповідальність за наслідки, оцінюю варіанти та уникаю поспіху.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Студент 4-го курсу спеціальності <strong>«Комп'ютерні науки»</strong>.<br>Вмію працювати з проєктами на основі Angular та React. Був досвід роботи з парсингом сторінок на Python та використанням бази даних MongoDB. Останнім часом цікавлюсь Frontend розробкою з використанням Tailwind CSS. Улюблена фіча – інтеграція ШІ для обробки даних. Розумію ризики та відповідальність за наслідки, оцінюю варіанти та уникаю поспіху.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/148",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=148"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 146,
+        "date": "2026-07-21T16:42:54",
+        "date_gmt": "2026-07-21T13:42:54",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=146"
+        },
+        "modified": "2026-07-21T16:42:54",
+        "modified_gmt": "2026-07-21T13:42:54",
+        "slug": "%d1%84%d1%96%d0%bb%d0%b0%d1%82%d0%be%d0%b2-%d0%b0%d0%bd%d1%82%d0%be%d0%bd",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d1%84%d1%96%d0%bb%d0%b0%d1%82%d0%be%d0%b2-%d0%b0%d0%bd%d1%82%d0%be%d0%bd/",
+        "title": {
+            "rendered": "Філатов Антон"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Засновник стартапу <strong>“Smart Materials”</strong> (розробка матеріалів з пам’яттю форми), бізнес-коуч та громадський діяч.<br>Спеціалізуюся на зовнішньоекономічній діяльності, розвитку Еко-індустріальних парків і кластерів, а також залученні інвестицій та грантового фінансування.<br>Займаюся підтримкою академічних стартапів та створенням системи “єдиного вікна Наука &#8211; Бізнес” в НАН України, розробкою стратегій розвитку громад і регіонів.</p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-146",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "17.01.1984",
+            "role": "Ментор",
+            "status": "Активний",
+            "degree": "Кандидат технічних наук з управління проєктами та програмами",
+            "join_date": "01.10.2024",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Filatov.jpg",
+            "skills_hard": "Управління проєктами та програмами, Стратегічний розвиток, Грантова політика & Фандрейзинг, Розвиток стартапів & МСП, Еко-індустріальні парки & Кластери, Бізнес-коучинг, Зовнішньоекономічна діяльність, Розробка стратегій територіальних громад, Енергетична кооперація, Наукові дослідження (фізика фазових перетворень)",
+            "skills_soft": "стратегічне мислення, лідерство, нетворкінг",
+            "languages": "Українська, native / Англійська, pre-intermediate",
+            "publications": "",
+            "member_projects": ""
+        },
+        "has_blocks": true,
+        "block_data": [
+            {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Засновник стартапу <strong>“Smart Materials”</strong> (розробка матеріалів з пам’яттю форми), бізнес-коуч та громадський діяч.<br>Спеціалізуюся на зовнішньоекономічній діяльності, розвитку Еко-індустріальних парків і кластерів, а також залученні інвестицій та грантового фінансування.<br>Займаюся підтримкою академічних стартапів та створенням системи “єдиного вікна Наука - Бізнес” в НАН України, розробкою стратегій розвитку громад і регіонів.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Засновник стартапу <strong>“Smart Materials”</strong> (розробка матеріалів з пам’яттю форми), бізнес-коуч та громадський діяч.<br>Спеціалізуюся на зовнішньоекономічній діяльності, розвитку Еко-індустріальних парків і кластерів, а також залученні інвестицій та грантового фінансування.<br>Займаюся підтримкою академічних стартапів та створенням системи “єдиного вікна Наука - Бізнес” в НАН України, розробкою стратегій розвитку громад і регіонів.</p>\n",
+                "innerContent": [
+                    "\n<p>Засновник стартапу <strong>“Smart Materials”</strong> (розробка матеріалів з пам’яттю форми), бізнес-коуч та громадський діяч.<br>Спеціалізуюся на зовнішньоекономічній діяльності, розвитку Еко-індустріальних парків і кластерів, а також залученні інвестицій та грантового фінансування.<br>Займаюся підтримкою академічних стартапів та створенням системи “єдиного вікна Наука - Бізнес” в НАН України, розробкою стратегій розвитку громад і регіонів.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Засновник стартапу <strong>“Smart Materials”</strong> (розробка матеріалів з пам’яттю форми), бізнес-коуч та громадський діяч.<br>Спеціалізуюся на зовнішньоекономічній діяльності, розвитку Еко-індустріальних парків і кластерів, а також залученні інвестицій та грантового фінансування.<br>Займаюся підтримкою академічних стартапів та створенням системи “єдиного вікна Наука - Бізнес” в НАН України, розробкою стратегій розвитку громад і регіонів.</p>\n"
+            }
+        ],
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/146",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=146"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 144,
+        "date": "2026-07-21T16:37:24",
+        "date_gmt": "2026-07-21T13:37:24",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=144"
+        },
+        "modified": "2026-07-21T16:38:25",
+        "modified_gmt": "2026-07-21T13:38:25",
+        "slug": "%d0%bc%d1%8f%d1%81%d1%82%d0%ba%d0%be%d0%b2%d1%81%d1%8c%d0%ba%d0%b0-%d0%bc%d0%b0%d1%80%d0%b8%d0%bd%d0%b0",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d0%bc%d1%8f%d1%81%d1%82%d0%ba%d0%be%d0%b2%d1%81%d1%8c%d0%ba%d0%b0-%d0%bc%d0%b0%d1%80%d0%b8%d0%bd%d0%b0/",
+        "title": {
+            "rendered": "Мястковська Марина"
+        },
+        "content": {
+            "rendered": "\n<p class=\"wp-block-paragraph\">Кандидат педагогічних наук з понад <strong>20-річним досвідом</strong> у вищій освіті та управлінні освітнім процесом.<br>Експерт із впровадження інноваційних технологій (AI, EdTech) та методологій управління проєктами. Поєдную академічну базу з практичними навичками в Business Analysis, Product Design та IT-менеджменті. Займаюся менторством студентських стартапів та цифровізацією процесів.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-144",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "15.12.1979",
+            "role": "Керівник",
+            "status": "Активний",
+            "degree": "Кандидат педагогічних наук",
+            "join_date": "01.10.2024",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Miastkovska.png",
+            "skills_hard": "C/C++, HTML, CSS, Octave, Git / GitHub, UML, Agile, Scrum, Design Thinking, Jira, Mantis Bug Tracker, MS Excel, Draw.io, Miro",
+            "skills_soft": "лідерство, командоутворення, менторство, наукове керівництво, аналітичне мислення, lifelong learning",
+            "languages": "Українська, native / Англійська, elementary / Польська, beginner / Іспанська, beginner / Італійська, beginner",
+            "publications": "The Use of Mathematical Packages of Applied Programs in the Educational Process,https://doi.org/10.1007/978-3-031-85652-5_57/ Structural and functional modeling of an automated testing system for adaptive web interfaces,http://mcm-tech.kpnu.edu.ua/article/view/347807/336480/ Автоматизовані засоби тестування програмних модулів розв’язування інтегральних рівнянь Вольтерри другого роду,http://mcm-tech.kpnu.edu.ua/article/view/294161/ Innovative Learning Technologies in the Process of Training Specialists of Engineering Specialties in the Conditions of Digitalization of Higher Education,https://doi.org/10.1007/978-3-031-53382-2_1/ Improving the Efficiency of Students’ Independent Work During Blended Learning in Technical Universities,https://doi.org/10.1007/978-3-031-51979-6_21/ Рівняння руху літальних апаратів як основа математичної моделі дослідження траєкторії польоту,http://mcm-tech.kpnu.edu.ua/article/view/318496/ Onto-oriented Information Systems for Teaching Physics and Technical Disciplines by STEM-environment,https://doi.org/10.3991/ijep.v13i2.36245/ Innovative and Scientific ECO Environment: Integration of Teaching Information and Communication Technologies and Physics,https://doi.org/10.1007/978-3-030-93907-6_4",
+            "member_projects": "Nexus, 2 / YouthForce, Х"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "Кандидат педагогічних наук з понад <strong>20-річним досвідом</strong> у вищій освіті та управлінні освітнім процесом.<br>Експерт із впровадження інноваційних технологій (AI, EdTech) та методологій управління проєктами. Поєдную академічну базу з практичними навичками в Business Analysis, Product Design та IT-менеджменті. Займаюся менторством студентських стартапів та цифровізацією процесів.",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p>Кандидат педагогічних наук з понад <strong>20-річним досвідом</strong> у вищій освіті та управлінні освітнім процесом.<br>Експерт із впровадження інноваційних технологій (AI, EdTech) та методологій управління проєктами. Поєдную академічну базу з практичними навичками в Business Analysis, Product Design та IT-менеджменті. Займаюся менторством студентських стартапів та цифровізацією процесів.</p>\n",
+                "innerContent": [
+                    "\n<p>Кандидат педагогічних наук з понад <strong>20-річним досвідом</strong> у вищій освіті та управлінні освітнім процесом.<br>Експерт із впровадження інноваційних технологій (AI, EdTech) та методологій управління проєктами. Поєдную академічну базу з практичними навичками в Business Analysis, Product Design та IT-менеджменті. Займаюся менторством студентських стартапів та цифровізацією процесів.</p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\">Кандидат педагогічних наук з понад <strong>20-річним досвідом</strong> у вищій освіті та управлінні освітнім процесом.<br>Експерт із впровадження інноваційних технологій (AI, EdTech) та методологій управління проєктами. Поєдную академічну базу з практичними навичками в Business Analysis, Product Design та IT-менеджменті. Займаюся менторством студентських стартапів та цифровізацією процесів.</p>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/144",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=144"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 128,
+        "date": "2026-07-20T12:55:33",
+        "date_gmt": "2026-07-20T09:55:33",
+        "guid": {
+            "rendered": "https://lvivmetalwp.click/?post_type=member&#038;p=128"
+        },
+        "modified": "2026-07-21T16:30:08",
+        "modified_gmt": "2026-07-21T13:30:08",
+        "slug": "%d1%96%d0%b2%d0%b0%d0%bd%d1%8e%d0%ba-%d0%b2%d1%96%d1%82%d0%b0%d0%bb%d1%96%d0%b9",
+        "status": "publish",
+        "type": "member",
+        "link": "https://lvivmetalwp.click/team/%d1%96%d0%b2%d0%b0%d0%bd%d1%8e%d0%ba-%d0%b2%d1%96%d1%82%d0%b0%d0%bb%d1%96%d0%b9/",
+        "title": {
+            "rendered": "Іванюк Віталій"
+        },
+        "content": {
+            "rendered": "\n<pre class=\"wp-block-code\"><code>Доктор технічних наук та завідувач кафедри комп'ютерних наук з багаторічним досвідом в академічній та ІТ-сфері.\nСпеціалізуюся на комп'ютерному моделюванні динамічних систем, Data Science та впровадженні інноваційних освітніх\nтехнологій. Активно займаюся стартап-проєктуванням та залучаю студентів до реальних міжнародних ІТ-ініціатив.</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "protected": false
+        },
+        "featured_media": 0,
+        "template": "",
+        "meta": {
+            "_acf_changed": true
+        },
+        "class_list": [
+            "post-128",
+            "member",
+            "type-member",
+            "status-publish",
+            "hentry"
+        ],
+        "acf": {
+            "birth_date": "08.05.1981",
+            "role": "Керівник",
+            "status": "Активний",
+            "degree": "Доктор технічних наук, доцент",
+            "join_date": "01.10.2024",
+            "cover_image": "https://lvivmetalwp.click/wp-content/uploads/2026/07/Ivanyuk.jpg",
+            "skills_hard": "Data Science, Machine Learning, Project Management (PM), Business Analysis (BA), Математичне моделювання, Комп'ютерне моделювання, Управління освітніми ІТ-проєктами, Архітектура вебплатформ",
+            "skills_soft": "Стратегічне планування, Лідерство, Менторство, Кризовий менеджмент, Командна робота, Ефективна комунікація",
+            "languages": "Українська, native / Англійська, pre-intermediat",
+            "publications": "The Use of Mathematical Packages of Applied Programs in the Educational Process, https://doi.org/10.1007/978-3-031-85652-5_57 / Mathematical Model of Study the Aircraft Flight Trajectory, https://doi.org/10.32626/2308-5916.2024-26.64-71 / Decoding Distorted Temperature Sensor Signals in Network Switching Equipment Using Non-Linear Integral Volterra Models, https://doi.org/10.1109/atit64324.2024.11222489 / Data Analysis of the Thermal State of Switching Equipment of Computer Networks, https://doi.org/10.32626/2308-5916.2024-25.114-128 / Automated Means of Testing Software Modules for Solving Volterra Integral Equations, https://doi.org/10.32626/2308-5916.2023-24.26-34 / Моделювання одновимірних нелінійних об’єктів на основі оборотних Simulink моделей, https://doi.org/10.31713/mcit.2023.047 / Method of Decoding Signals of Temperature Sensors Based on Nonlinear Volterra Models, https://doi.org/10.1109/atit58178.2022.10024220 / Using Non-linear Integral Models in Automatic Control and Measurement Systems, https://doi.org/10.1007/978-3-030-68004-6_3 / Vector-Matrix Implementation of the Integrated Method of Recovery of Input Signals, https://doi.org/10.31713/mcit.2020.13 / Integral Models of Non-Stationary Heat Conduction Problems, https://doi.org/10.32626/2308-5916.2019-19.24-30 / Vector-Matrix Method of Numerical Implementation of Polynomial Integral Volterra Operators, https://doi.org/10.32626/2308-5916.2019-20.40-50 / Adaptive Method of Identification of Models of Nonlinear Dynamic Systems, https://doi.org/10.15407/emodel.41.03.033 / Regularization methods for differentiating noise signals, https://doi.org/10.1109/tcset.2018.8336417 / Дослідження еквівалентних форм представлення динамічних моделей вимірювальних перетворювачів, https://doi.org/10.24025/2306-4412.1.2018.153271",
+            "member_projects": "Координація усіх проєктів гуртка"
+        },
+        "has_blocks": true,
+        "block_data": {
+            "0": {
+                "blockName": "core/code",
+                "attrs": {
+                    "content": "Доктор технічних наук та завідувач кафедри комп'ютерних наук з багаторічним досвідом в академічній та ІТ-сфері.\nСпеціалізуюся на комп'ютерному моделюванні динамічних систем, Data Science та впровадженні інноваційних освітніх\nтехнологій. Активно займаюся стартап-проєктуванням та залучаю студентів до реальних міжнародних ІТ-ініціатив.",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<pre class=\"wp-block-code\"><code>Доктор технічних наук та завідувач кафедри комп'ютерних наук з багаторічним досвідом в академічній та ІТ-сфері.\nСпеціалізуюся на комп'ютерному моделюванні динамічних систем, Data Science та впровадженні інноваційних освітніх\nтехнологій. Активно займаюся стартап-проєктуванням та залучаю студентів до реальних міжнародних ІТ-ініціатив.</code></pre>\n",
+                "innerContent": [
+                    "\n<pre class=\"wp-block-code\"><code>Доктор технічних наук та завідувач кафедри комп'ютерних наук з багаторічним досвідом в академічній та ІТ-сфері.\nСпеціалізуюся на комп'ютерному моделюванні динамічних систем, Data Science та впровадженні інноваційних освітніх\nтехнологій. Активно займаюся стартап-проєктуванням та залучаю студентів до реальних міжнародних ІТ-ініціатив.</code></pre>\n"
+                ],
+                "rendered": "\n<pre class=\"wp-block-code\"><code>Доктор технічних наук та завідувач кафедри комп'ютерних наук з багаторічним досвідом в академічній та ІТ-сфері.\nСпеціалізуюся на комп'ютерному моделюванні динамічних систем, Data Science та впровадженні інноваційних освітніх\nтехнологій. Активно займаюся стартап-проєктуванням та залучаю студентів до реальних міжнародних ІТ-ініціатив.</code></pre>\n"
+            },
+            "2": {
+                "blockName": "core/paragraph",
+                "attrs": {
+                    "content": "",
+                    "dropCap": false,
+                    "placeholder": "",
+                    "direction": "",
+                    "lock": [],
+                    "metadata": [],
+                    "align": "",
+                    "className": "",
+                    "style": [],
+                    "backgroundColor": "",
+                    "textColor": "",
+                    "gradient": "",
+                    "fontSize": "",
+                    "fontFamily": "",
+                    "textShadow": "",
+                    "borderColor": "",
+                    "shadow": "",
+                    "anchor": ""
+                },
+                "innerBlocks": [],
+                "innerHTML": "\n<p></p>\n",
+                "innerContent": [
+                    "\n<p></p>\n"
+                ],
+                "rendered": "\n<p class=\"wp-block-paragraph\"></p>\n"
+            }
+        },
+        "_links": {
+            "self": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members/128",
+                    "targetHints": {
+                        "allow": [
+                            "GET"
+                        ]
+                    }
+                }
+            ],
+            "collection": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/members"
+                }
+            ],
+            "about": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/types/member"
+                }
+            ],
+            "wp:attachment": [
+                {
+                    "href": "https://lvivmetalwp.click/wp-json/wp/v2/media?parent=128"
+                }
+            ],
+            "curies": [
+                {
+                    "name": "wp",
+                    "href": "https://api.w.org/{rel}",
+                    "templated": true
+                }
+            ]
+        }
+    }
+]
