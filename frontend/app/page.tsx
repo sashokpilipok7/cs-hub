@@ -13,15 +13,13 @@ import styles from "./page.module.css";
 import { mockProjects } from "@/data/mockProjects";
 import { useMemo } from "react";
 
-async function getMembers(params?: any){
-  try{
+async function getMembers(params?: any) {
+  try {
     let res = await api_hub.get("/health");
-    res = res.data ?? res
-    console.log(res?.members, 'test1')
-    return res?.members
-  }catch(error){
-
-  }
+    res = res.data ?? res;
+    console.log(res?.members, "test1");
+    return res?.members;
+  } catch (error) {}
 }
 
 async function getPage(params?: any) {
@@ -39,7 +37,11 @@ async function getPosts() {
   try {
     const res = await api.get("/posts?_embed&per_page=3");
     const payload = res?.data ?? res;
-    return Array.isArray(payload) ? { data: payload } : (payload?.data ? payload : { data: payload });
+    return Array.isArray(payload)
+      ? { data: payload }
+      : payload?.data
+        ? payload
+        : { data: payload };
   } catch (error) {
     console.error("Error fetching posts:", error);
     return null;
@@ -86,14 +88,15 @@ function MockedProjects() {
   );
 }
 
-const mockedDescription = "Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.";
+const mockedDescription =
+  "Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.";
 
 export const instant = false;
 
 export default async function Home() {
   const posts = await getPosts();
   const page = await getPage();
-  const members_db = await  getMembers();
+  const members_db = await getMembers();
   const renderedTitle = page?.data?.title?.rendered;
   const titleWords = renderedTitle?.split(" ") ?? [];
   const title1 = titleWords[0] ?? "Навчайся.";
@@ -102,14 +105,13 @@ export default async function Home() {
   const description = page?.data?.excerpt?.rendered || mockedDescription;
 
   const { mission_desc } = page?.data?.acf || {};
-  const { members, projects, years, partners } = page?.data?.acf?.statistic || {};
-  console.log(members_db, 'members_db')
+  const { members, projects, years, partners } =
+    page?.data?.acf?.statistic || {};
+  console.log(members_db, "members_db");
   return (
     <>
       {/*<DebugProps label="page" data={page?.data} />*/}
-      <div>
-        {members_db.map((item: any) => item?.full_name)}
-      </div>
+      <div>{members_db.map((item: any) => item?.full_name)}</div>
       <main className={styles.main}>
         <section className={styles.hero}>
           <div className={clsx(styles.container, styles["hero-container"])}>
@@ -138,9 +140,12 @@ export default async function Home() {
         <section className={styles.mission} id="mission">
           <div className={styles.container}>
             <h2>МІСІЯ</h2>
-            <p className={styles['mission-intro']}>{mission_desc ?? "Наша місія полягає у забезпеченні рівного доступу до якісної освіти та створенні технологічного впливу, що реалізується через потужні інструменти для самореалізації."}</p>
-            <div className={styles['mission-grid']}>
-              <div className={styles['mission-image']}>
+            <p className={styles["mission-intro"]}>
+              {mission_desc ??
+                "Наша місія полягає у забезпеченні рівного доступу до якісної освіти та створенні технологічного впливу, що реалізується через потужні інструменти для самореалізації."}
+            </p>
+            <div className={styles["mission-grid"]}>
+              <div className={styles["mission-image"]}>
                 <Image src={MainImage} alt="Mission Image" />
               </div>
               <div className={styles["mission-points"]}>
@@ -184,22 +189,32 @@ export default async function Home() {
         <section className={styles.results} id="results">
           <div className={styles.container}>
             <h2>РЕЗУЛЬТАТИ</h2>
-            <div className={styles['stats-grid']}>
-              <div className={styles['stat-item']}>
-                <div className={styles['stat-number']} data-target="20">{members ?? "20"} +</div>
-                <div className={styles['stat-label']}>активних учасників</div>
+            <div className={styles["stats-grid"]}>
+              <div className={styles["stat-item"]}>
+                <div className={styles["stat-number"]} data-target="20">
+                  {members ?? "20"} +
+                </div>
+                <div className={styles["stat-label"]}>активних учасників</div>
               </div>
-              <div className={styles['stat-item']}>
-                <div className={styles['stat-number']} data-target="12">{projects ?? "12"} +</div>
-                <div className={styles['stat-label']}>реалізованих проектів</div>
+              <div className={styles["stat-item"]}>
+                <div className={styles["stat-number"]} data-target="12">
+                  {projects ?? "12"} +
+                </div>
+                <div className={styles["stat-label"]}>
+                  реалізованих проектів
+                </div>
               </div>
-              <div className={styles['stat-item']}>
-                <div className={styles['stat-number']} data-target="3">{years ?? "2"} </div>
-                <div className={styles['stat-label']}>роки досвіду</div>
+              <div className={styles["stat-item"]}>
+                <div className={styles["stat-number"]} data-target="3">
+                  {years ?? "2"}{" "}
+                </div>
+                <div className={styles["stat-label"]}>роки досвіду</div>
               </div>
-              <div className={styles['stat-item']}>
-                <div className={styles['stat-number']} data-target="20">{partners ?? "3"} </div>
-                <div className={styles['stat-label']}>партнери</div>
+              <div className={styles["stat-item"]}>
+                <div className={styles["stat-number"]} data-target="20">
+                  {partners ?? "3"}{" "}
+                </div>
+                <div className={styles["stat-label"]}>партнери</div>
               </div>
             </div>
           </div>
@@ -217,13 +232,15 @@ export default async function Home() {
               </div>
               <div className={styles["case-info"]}>
                 <h3>
-                  Головний проєкт студентського гуртка кафедри комп'ютерних наук К-ПНУ імені Івана Огієнка.
+                  Головний проєкт студентського гуртка кафедри комп'ютерних наук
+                  К-ПНУ імені Івана Огієнка.
                 </h3>
                 <p>
-                  Основна мета — розвиток практичних навичок студентів та формування мосту між
-                  академічною освітою і реальними вимогами ІТ-ринку. В межах екосистеми
-                  створюються та впроваджуються цифрові освітні рішення, університетські системи
-                  та перспективні стартапи.
+                  Основна мета — розвиток практичних навичок студентів та
+                  формування мосту між академічною освітою і реальними вимогами
+                  ІТ-ринку. В межах екосистеми створюються та впроваджуються
+                  цифрові освітні рішення, університетські системи та
+                  перспективні стартапи.
                 </p>
                 <Link
                   href="/projects/5"
@@ -253,7 +270,10 @@ export default async function Home() {
                         Освітній хаб, що надає доступ до сучасних курсів та
                         ресурсів для розвитку цифрових навичок.
                       </p>
-                      <Link href={post?.link ?? "#"} className={styles["card-link"]}>
+                      <Link
+                        href={post?.link ?? "#"}
+                        className={styles["card-link"]}
+                      >
                         Детальніше
                       </Link>
                     </div>
