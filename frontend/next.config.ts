@@ -2,6 +2,20 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost", //FIXME: CHANGE ON PROD (HARDCODED)
+      },
+      {
+        protocol: "https",
+        hostname: "lvivmetalwp.click", //FIXME: CHANGE ON PROD (HARDCODED)
+        port: "",
+        pathname: "/wp-content/**",
+      },
+    ],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   rewrites: async () => {

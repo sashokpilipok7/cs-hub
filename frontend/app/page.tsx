@@ -2,11 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import { api, api_hub } from "@/lib/api";
-import DebugProps from "@/components/debugProps";
 
 import BubbleImage from "@/assets/img/main-section-bubble.png";
 import MainImage from "@/assets/img/mission-section-image.png";
-import YoutIMage from "@/assets/img/yout_force.png";
 import DigDepImage from "@/assets/img/digital-department.png";
 import ProjectImage from "@/assets/img/case1.png";
 import styles from "./page.module.css";
@@ -19,43 +17,37 @@ async function getMembers(params?: any) {
     res = res.data ?? res;
     console.log(res?.members, "test1");
     return res?.members;
-  } catch (error) {}
+  } catch (error) {
+    console.error("Error fetching page:", error);
+  }
 }
 
 async function getPage(params?: any) {
   try {
-    const res = await api.get("/pages/2?_embed");
-    const payload = res?.data ?? res;
-    return payload?.data ? payload : { data: payload };
+    const data = await api.get("/pages/2?_embed");
+    return data;
   } catch (error) {
     console.error("Error fetching page:", error);
-    return null;
   }
 }
-
 async function getPosts() {
   try {
-    const res = await api.get("/posts?_embed&per_page=3");
-    const payload = res?.data ?? res;
-    return Array.isArray(payload)
-      ? { data: payload }
-      : payload?.data
-        ? payload
-        : { data: payload };
+    const data = await api.get("/posts?_embed&per_page=3");
+    return data;
   } catch (error) {
     console.error("Error fetching posts:", error);
-    return null;
   }
 }
 
-export async function generateMetadata() {
-  return {
-    title: "Цифрова кафедра! Навчайся. Cтворюй. Надихай!",
-    description:
-      "Цифрова кафедра - це платформа для об'єднання студентської IT-спільноти. Наша діяльність зосереджена на подоланні розриву між теоретичною підготовкою та її практичним застосуванням. Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.",
-    type: "website",
-  };
-}
+// export const revalidate = 60;
+// export async function generateMetadata() {
+//   return {
+//     title: "Цифрова кафедра! Навчайся. Cтворюй. Надихай!",
+//     description:
+//       "Цифрова кафедра - це платформа для об'єднання студентської IT-спільноти. Наша діяльність зосереджена на подоланні розриву між теоретичною підготовкою та її практичним застосуванням. Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.",
+//     type: "website",
+//   };
+// }
 
 function MockedProjects() {
   const data = useMemo(() => {
@@ -64,34 +56,30 @@ function MockedProjects() {
 
   return (
     <>
-      {data.map((project) => {
-        const imgSrc = project?.coverImage || ProjectImage;
-        return (
-          <div key={project.id} className={styles.card}>
-            {typeof imgSrc === "string" ? (
-              <img src={imgSrc} alt="Icon" width={80} height={80} />
-            ) : (
-              <Image src={imgSrc} width={80} height={80} alt="Icon" />
-            )}
-            <h4>{project.title}</h4>
-            <p>{project.description}</p>
-            <Link
-              href={`/projects/${project.id}`}
-              className={styles["card-link"]}
-            >
-              Детальніше
-            </Link>
-          </div>
-        );
-      })}
+      {data.map((project) => (
+        <div key={project.id} className={styles.card}>
+          <Image
+            src={project?.coverImage || ProjectImage}
+            width="80"
+            height="80"
+            alt="Icon"
+          />
+          <h4>{project.title}</h4>
+          <p>{project.description}</p>
+          <Link
+            href={`/projects/${project.id}`}
+            className={styles["card-link"]}
+          >
+            Детальніше
+          </Link>
+        </div>
+      ))}
     </>
   );
 }
 
 const mockedDescription =
   "Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.";
-
-export const instant = false;
 
 export default async function Home() {
   const posts = await getPosts();
@@ -107,12 +95,17 @@ export default async function Home() {
   const { mission_desc } = page?.data?.acf || {};
   const { members, projects, years, partners } =
     page?.data?.acf?.statistic || {};
-  console.log(members_db, "members_db");
+
   return (
     <>
-      {/*<DebugProps label="page" data={page?.data} />*/}
-      <div>{members_db.map((item: any) => item?.full_name)}</div>
-      <main className={styles.main}>
+      <main className={styles.home}>
+        <div>
+          {members_db.map((item: any) => (
+            <span style={{ marginRight: "2.5rem" }} key={item?.id}>
+              {item?.full_name}
+            </span>
+          ))}
+        </div>
         <section className={styles.hero}>
           <div className={clsx(styles.container, styles["hero-container"])}>
             <div className={styles["hero-content"]}>
@@ -239,7 +232,7 @@ export default async function Home() {
                   Основна мета — розвиток практичних навичок студентів та
                   формування мосту між академічною освітою і реальними вимогами
                   ІТ-ринку. В межах екосистеми створюються та впроваджуються
-                  цифрові освітні рішення, університетські системи та
+                  цифрові освітні рішення,університетські системи та
                   перспективні стартапи.
                 </p>
                 <Link
@@ -253,9 +246,9 @@ export default async function Home() {
 
             <div className={styles["cards-grid"]}>
               {posts?.data ? (
-                posts?.data?.map((post: any) => {
+                posts?.data?.map((post) => {
                   let img_prev =
-                    post?._embedded?.["wp:featuredmedia"] &&
+                    post?._embedded["wp:featuredmedia"] &&
                     post?._embedded["wp:featuredmedia"][0]?.source_url;
                   img_prev = img_prev || post.coverImage;
                   return (
@@ -270,10 +263,7 @@ export default async function Home() {
                         Освітній хаб, що надає доступ до сучасних курсів та
                         ресурсів для розвитку цифрових навичок.
                       </p>
-                      <Link
-                        href={post?.link ?? "#"}
-                        className={styles["card-link"]}
-                      >
+                      <Link href={post?.link} className={styles["card-link"]}>
                         Детальніше
                       </Link>
                     </div>
