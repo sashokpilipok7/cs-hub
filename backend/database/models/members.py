@@ -54,7 +54,10 @@ class MemberModel(Base):
     __tablename__ = "members"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    full_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    first_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    last_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    middle_name:Mapped[str] = mapped_column(String(100), nullable=True)
+
     email: Mapped[str] = mapped_column(String(255), unique=True)
     birth_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
     join_date: Mapped[datetime] = mapped_column(

@@ -24,7 +24,12 @@ app.add_middleware(
 
 @app.get("/health")
 async def health_check(db: AsyncSession = Depends(get_db)):
+    return {"status": "ok"}
+
+
+@app.get("/members")
+async def get_members(db: AsyncSession = Depends(get_db)):
     members = await db.scalars(select(MemberModel))
     members = members.all()
     print(members, "members")
-    return {"status": "ok", "members": members}
+    return {"members": members}
