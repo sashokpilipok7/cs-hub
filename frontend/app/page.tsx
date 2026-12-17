@@ -1,7 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { api, api_hub } from "@/lib/api";
+import { api_hub } from "@/lib/api";
 
 import BubbleImage from "@/assets/img/main-section-bubble.png";
 import MainImage from "@/assets/img/mission-section-image.png";
@@ -9,102 +11,59 @@ import DigDepImage from "@/assets/img/digital-department.png";
 import ProjectImage from "@/assets/img/case1.png";
 import styles from "./page.module.css";
 import { mockProjects } from "@/data/mockProjects";
-import { useMemo } from "react";
-
-async function getMembers(params?: any) {
-  try {
-    let res = await api_hub.get("/members");
-    res = res.data ?? res;
-    console.log(res?.members, "test1");
-    return res?.members;
-  } catch (error) {
-    console.error("Error fetching page:", error);
-  }
-}
-
-async function getPage(params?: any) {
-  try {
-    // const data = await api.get("/pages/2?_embed");
-    const data = []
-    return data;
-  } catch (error) {
-    console.error("Error fetching page:", error);
-  }
-}
-async function getPosts() {
-  try {
-    // const data = await api.get("/posts?_embed&per_page=3");
-    const data = []
-    return data;
-  } catch (error) {
-    console.error("Error fetching posts:", error);
-  }
-}
-
-// export const revalidate = 60;
-// export async function generateMetadata() {
-//   return {
-//     title: "Цифрова кафедра! Навчайся. Cтворюй. Надихай!",
-//     description:
-//       "Цифрова кафедра - це платформа для об'єднання студентської IT-спільноти. Наша діяльність зосереджена на подоланні розриву між теоретичною підготовкою та її практичним застосуванням. Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.",
-//     type: "website",
-//   };
-// }
-
-function MockedProjects() {
-  const data = useMemo(() => {
-    return mockProjects.slice(-3);
-  }, []);
-
-  return (
-    <>
-      {data.map((project) => (
-        <div key={project.id} className={styles.card}>
-          <Image
-            src={project?.coverImage || ProjectImage}
-            width="80"
-            height="80"
-            alt="Icon"
-          />
-          <h4>{project.title}</h4>
-          <p>{project.description}</p>
-          <Link
-            href={`/projects/${project.id}`}
-            className={styles["card-link"]}
-          >
-            Детальніше
-          </Link>
-        </div>
-      ))}
-    </>
-  );
-}
+import { mockTeam } from "@/data/mockTeam";
+import { useEffect, useState, useMemo } from "react";
 
 const mockedDescription =
   "Ми реалізуємо вагомі IT-рішення, посилюючи громадянську позицію молоді, та формуємо партнерство з провідними технічними спеціалістами й організаціями галузі.";
 
-export default async function Home() {
-  const posts = await getPosts();
-  const page = await getPage();
-  const members_db = await getMembers();
-  const renderedTitle = page?.data?.title?.rendered;
-  const titleWords = renderedTitle?.split(" ") ?? [];
+export default function Home() {
+  const [membersDb, setMembersDb] = useState<any[]>(mockTeam);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    async function fetchMembers() {
+      try {
+        const res: any = await api_hub.get("/members", { timeout: 3000 });
+        const data = res?.data ?? res;
+        const members = data?.members ?? res?.members;
+        if (!isCancelled && Array.isArray(members) && members.length > 0) {
+          setMembersDb(members);
+        }
+      } catch (error) {
+        console.warn("API not responding, using mock team data for safety loading:", error);
+      }
+    }
+
+    void fetchMembers();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  const renderedTitle = "Навчайся. Створюй. Надихай!";
+  const titleWords = renderedTitle.split(" ");
   const title1 = titleWords[0] ?? "Навчайся.";
   const title2 = titleWords.slice(1).join(" ") || "Створюй. Надихай!";
 
-  const description = page?.data?.excerpt?.rendered || mockedDescription;
+  const description = mockedDescription;
+  const mission_desc = "Наша місія полягає у забезпеченні рівного доступу до якісної освіти та створенні технологічного впливу, що реалізується через потужні інструменти для самореалізації.";
+  const members = "20";
+  const projectsCount = "12";
+  const years = "3";
+  const partners = "20";
 
-  const { mission_desc } = page?.data?.acf || {};
-  const { members, projects, years, partners } =
-    page?.data?.acf?.statistic || {};
+  const postsData = useMemo(() => mockProjects.slice(-3), []);
 
   return (
     <>
       <main className={styles.home}>
         <div>
-          {members_db.map((item: any) => (
-            <span style={{ marginRight: "2.5rem" }} key={item?.id}>
-              {item?.full_name}
+          {membersDb.map((item: any) => (
+            <span style={{ marginRight: "2.5rem" }} key={item?.id ?? item?.full_name}>
+              {item?.full_name || item?.name}
             </span>
           ))}
         </div>
@@ -136,8 +95,7 @@ export default async function Home() {
           <div className={styles.container}>
             <h2>МІСІЯ</h2>
             <p className={styles["mission-intro"]}>
-              {mission_desc ??
-                "Наша місія полягає у забезпеченні рівного доступу до якісної освіти та створенні технологічного впливу, що реалізується через потужні інструменти для самореалізації."}
+              {mission_desc}
             </p>
             <div className={styles["mission-grid"]}>
               <div className={styles["mission-image"]}>
@@ -187,13 +145,13 @@ export default async function Home() {
             <div className={styles["stats-grid"]}>
               <div className={styles["stat-item"]}>
                 <div className={styles["stat-number"]} data-target="20">
-                  {members ?? "20"} +
+                  {members} +
                 </div>
                 <div className={styles["stat-label"]}>активних учасників</div>
               </div>
               <div className={styles["stat-item"]}>
                 <div className={styles["stat-number"]} data-target="12">
-                  {projects ?? "12"} +
+                  {projectsCount} +
                 </div>
                 <div className={styles["stat-label"]}>
                   реалізованих проектів
@@ -201,13 +159,13 @@ export default async function Home() {
               </div>
               <div className={styles["stat-item"]}>
                 <div className={styles["stat-number"]} data-target="3">
-                  {years ?? "2"}{" "}
+                  {years}{" "}
                 </div>
                 <div className={styles["stat-label"]}>роки досвіду</div>
               </div>
               <div className={styles["stat-item"]}>
                 <div className={styles["stat-number"]} data-target="20">
-                  {partners ?? "3"}{" "}
+                  {partners}{" "}
                 </div>
                 <div className={styles["stat-label"]}>партнери</div>
               </div>
@@ -234,7 +192,7 @@ export default async function Home() {
                   Основна мета — розвиток практичних навичок студентів та
                   формування мосту між академічною освітою і реальними вимогами
                   ІТ-ринку. В межах екосистеми створюються та впроваджуються
-                  цифрові освітні рішення,університетські системи та
+                  цифрові освітні рішення, університетські системи та
                   перспективні стартапи.
                 </p>
                 <Link
@@ -247,33 +205,24 @@ export default async function Home() {
             </div>
 
             <div className={styles["cards-grid"]}>
-              {posts?.data ? (
-                posts?.data?.map((post) => {
-                  let img_prev =
-                    post?._embedded["wp:featuredmedia"] &&
-                    post?._embedded["wp:featuredmedia"][0]?.source_url;
-                  img_prev = img_prev || post.coverImage;
-                  return (
-                    <div key={post.id} className={styles.card}>
-                      {img_prev ? (
-                        <img src={img_prev} alt="Preview project" />
-                      ) : (
-                        <Image src={ProjectImage} alt="Icon" />
-                      )}
-                      <h4>{post?.title?.rendered}</h4>
-                      <p>
-                        Освітній хаб, що надає доступ до сучасних курсів та
-                        ресурсів для розвитку цифрових навичок.
-                      </p>
-                      <Link href={post?.link} className={styles["card-link"]}>
-                        Детальніше
-                      </Link>
-                    </div>
-                  );
-                })
-              ) : (
-                <MockedProjects />
-              )}
+              {postsData.map((project) => (
+                <div key={project.id} className={styles.card}>
+                  <Image
+                    src={project?.coverImage || ProjectImage}
+                    width="80"
+                    height="80"
+                    alt="Icon"
+                  />
+                  <h4>{project.title}</h4>
+                  <p>{project.description}</p>
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className={styles["card-link"]}
+                  >
+                    Детальніше
+                  </Link>
+                </div>
+              ))}
             </div>
           </div>
         </section>

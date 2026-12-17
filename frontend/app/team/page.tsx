@@ -1,17 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ChangeEvent } from "react";
-import type { StaticImageData } from "next/image";
 import clsx from "clsx";
 import MemberCard from "@/components/memberCard";
 import Pagination from "@/components/paginator";
 import { api_hub } from "@/lib/api";
 import { mockTeam as teamData } from "@/data/mockTeam";
-import UserImage from "../../assets/team-photo-mock/member1.jpg";
 import styles from "./page.module.css";
 
-
-// FIXME: RELOCATE ALL interfaces, constants and utils
 interface NamedRelation {
   name?: string | null;
 }
@@ -22,6 +18,7 @@ interface SourceProject {
 
 interface SourceTeamMember {
   id?: string | number;
+  slug?: string | null;
   name?: string | null;
   full_name?: string | null;
   role?: string | NamedRelation | null;
@@ -45,10 +42,10 @@ interface TeamMember {
   lastName: string;
   firstName: string;
   patronymic: string;
-  roles: Array<NamedRelation>;
-  statuses: Array<NamedRelation>;
+  role: string;
+  status: string;
   degree: string;
-  imageUrl: string | StaticImageData;
+  imageUrl: string;
   projects: string[];
   teamDate: string;
 }
@@ -104,31 +101,35 @@ function transformForViewTeam(data: SourceTeamMember[] = []): TeamMember[] {
 
     return {
       id: member.id ?? `${lastName}-${firstName}`,
-      lastName,
-      firstName,
+      lastName: lastName || name,
+      firstName: firstName || (lastName ? "" : name),
       patronymic: patronymicParts.join(" "),
       role: normalizeRole(rawRole),
       status: normalizeStatus(rawStatus),
       degree: member.degree ?? "",
-      imageUrl: member.cover_image_url || member.photo || null,
+      imageUrl: member.cover_image_url || member.photo || "/assets/img/case1.png",
       projects: (member.projects ?? [])
         .map((project) =>
           typeof project === "string" ? project : (project.name ?? ""),
         )
         .filter(Boolean),
-      teamDate: member.join_date ?? member.joinDate ?? "",
+      teamDate: member.join_date ?? member.joinDate ?? "01.10.2024",
     };
   });
 }
 
 async function getMembers(): Promise<SourceTeamMember[]> {
-  const { data } = await api_hub.get<MembersResponse>("/members");
-  console.log(data, "data 123" )
-  if (!Array.isArray(data.members)) {
-    throw new Error("The health response did not contain a members array.");
+  try {
+    const res = await api_hub.get<MembersResponse>("/members");
+    const data = res.data ?? res;
+    if (data && Array.isArray(data.members)) {
+      return data.members;
+    }
+    return teamData as SourceTeamMember[];
+  } catch (error) {
+    console.error("Error fetching team members (using mock fallback):", error);
+    return teamData as SourceTeamMember[];
   }
-
-  return data.members;
 }
 
 export default function TeamPage() {
@@ -143,15 +144,15 @@ export default function TeamPage() {
 
     async function fetchMembers() {
       try {
-        const featchedMmembers = await getMembers();
-        // const members = transformForViewTeam(featchedMmembers);
+        const fetchedMembers = await getMembers();
+        const normalized = transformForViewTeam(fetchedMembers);
         if (!isCancelled) {
-          setTeamMembers(featchedMmembers);
+          setTeamMembers(normalized);
         }
       } catch (error) {
         console.error("Error fetching members:", error);
         if (!isCancelled) {
-          setTeamMembers(transformForViewTeam(teamData));
+          setTeamMembers(transformForViewTeam(teamData as SourceTeamMember[]));
         }
       }
     }
@@ -262,7 +263,6 @@ export default function TeamPage() {
       {totalPages > 1 && (
         <div className={styles.paginationWrapper}>
           <Pagination
-            className={styles.wrapperContainer}
             totalPages={totalPages}
             currentPage={currentPage}
             onPageChange={handlePageChange}
