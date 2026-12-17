@@ -13,7 +13,7 @@ import { useMemo } from "react";
 
 async function getMembers(params?: any) {
   try {
-    let res = await api_hub.get("/health");
+    let res = await api_hub.get("/members");
     res = res.data ?? res;
     console.log(res?.members, "test1");
     return res?.members;
@@ -24,7 +24,8 @@ async function getMembers(params?: any) {
 
 async function getPage(params?: any) {
   try {
-    const data = await api.get("/pages/2?_embed");
+    // const data = await api.get("/pages/2?_embed");
+    const data = []
     return data;
   } catch (error) {
     console.error("Error fetching page:", error);
@@ -32,7 +33,8 @@ async function getPage(params?: any) {
 }
 async function getPosts() {
   try {
-    const data = await api.get("/posts?_embed&per_page=3");
+    // const data = await api.get("/posts?_embed&per_page=3");
+    const data = []
     return data;
   } catch (error) {
     console.error("Error fetching posts:", error);

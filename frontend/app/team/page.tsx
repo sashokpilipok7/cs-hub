@@ -10,6 +10,8 @@ import { mockTeam as teamData } from "@/data/mockTeam";
 import UserImage from "../../assets/team-photo-mock/member1.jpg";
 import styles from "./page.module.css";
 
+
+// FIXME: RELOCATE ALL interfaces, constants and utils
 interface NamedRelation {
   name?: string | null;
 }
@@ -43,8 +45,8 @@ interface TeamMember {
   lastName: string;
   firstName: string;
   patronymic: string;
-  role: string;
-  status: string;
+  roles: Array<NamedRelation>;
+  statuses: Array<NamedRelation>;
   degree: string;
   imageUrl: string | StaticImageData;
   projects: string[];
@@ -120,8 +122,8 @@ function transformForViewTeam(data: SourceTeamMember[] = []): TeamMember[] {
 }
 
 async function getMembers(): Promise<SourceTeamMember[]> {
-  const { data } = await api_hub.get<MembersResponse>("/health");
-
+  const { data } = await api_hub.get<MembersResponse>("/members");
+  console.log(data, "data 123" )
   if (!Array.isArray(data.members)) {
     throw new Error("The health response did not contain a members array.");
   }
@@ -142,9 +144,9 @@ export default function TeamPage() {
     async function fetchMembers() {
       try {
         const featchedMmembers = await getMembers();
-        const members = transformForViewTeam(featchedMmembers);
+        // const members = transformForViewTeam(featchedMmembers);
         if (!isCancelled) {
-          setTeamMembers(members);
+          setTeamMembers(featchedMmembers);
         }
       } catch (error) {
         console.error("Error fetching members:", error);
