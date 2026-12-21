@@ -19,7 +19,8 @@ interface SourceProject {
 interface SourceTeamMember {
   id?: string | number;
   slug?: string | null;
-  name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
   full_name?: string | null;
   role?: string | NamedRelation | null;
   roles?: string | NamedRelation | null;
@@ -41,7 +42,6 @@ interface TeamMember {
   id: string | number;
   lastName: string;
   firstName: string;
-  patronymic: string;
   role: string;
   status: string;
   degree: string;
@@ -92,22 +92,22 @@ function normalizeStatus(value: string) {
 
 function transformForViewTeam(data: SourceTeamMember[] = []): TeamMember[] {
   return data.map((member) => {
-    const name = (member.full_name ?? member.name ?? "").trim();
-    const [lastName = "", firstName = "", ...patronymicParts] = name
-      .split(/\s+/)
-      .filter(Boolean);
+    console.log("Transforming member:", member); // Debugging log
+
+    const firstName = member?.first_name ?? "";
+    const lastName = member?.last_name ?? "";
     const rawRole = getRelationName(member.roles ?? member.role);
     const rawStatus = getRelationName(member.statuses ?? member.status);
 
     return {
       id: member.id ?? `${lastName}-${firstName}`,
-      lastName: lastName || name,
-      firstName: firstName || (lastName ? "" : name),
-      patronymic: patronymicParts.join(" "),
+      lastName: lastName || "",
+      firstName: firstName || "",
       role: normalizeRole(rawRole),
       status: normalizeStatus(rawStatus),
       degree: member.degree ?? "",
-      imageUrl: member.cover_image_url || member.photo || "/assets/img/case1.png",
+      imageUrl:
+        member.cover_image_url || member.photo || "/assets/img/case1.png",
       projects: (member.projects ?? [])
         .map((project) =>
           typeof project === "string" ? project : (project.name ?? ""),
@@ -120,7 +120,7 @@ function transformForViewTeam(data: SourceTeamMember[] = []): TeamMember[] {
 
 async function getMembers(): Promise<SourceTeamMember[]> {
   try {
-    const res = await api_hub.get<MembersResponse>("/members");
+    const res = await api_hub.get<MembersResponse>("/api/members");
     const data = res.data ?? res;
     if (data && Array.isArray(data.members)) {
       return data.members;
@@ -206,7 +206,7 @@ export default function TeamPage() {
 
   return (
     <main className={styles.main}>
-      <h1 className={styles.pageTitle}>Наша команда</h1>
+      <h1 className={styles.pageTitle}>Список останніх учасників</h1>
 
       <div className={clsx(styles.wrapperContainer, styles.filtersWrapper)}>
         <div className={styles.searchInput}>

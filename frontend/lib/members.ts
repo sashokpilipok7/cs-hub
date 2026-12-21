@@ -37,7 +37,9 @@ export function getMemberMetrics(members: MemberPublicOut[]): MemberMetrics {
   return {
     total: members.length,
     active: members.filter((m) => m.statuses?.name === "active").length,
-    mentors: members.filter((m) => m.roles?.name === "mentor").length,
+    mentors: members.filter(
+      (m) => m.roles?.name === "mentor" || m.roles?.name === "manager",
+    ).length,
     projects: countUnique(members.map((m) => m.projects ?? [])),
     skills: countUnique(members.map((m) => m.skills ?? [])),
   };
