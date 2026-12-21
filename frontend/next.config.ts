@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/wp-content/**",
       },
+      {
+        protocol: "https",
+        hostname: "cs-hub-three-mu.vercel.app", //FIXME: CHANGE ON PROD (HARDCODED)
+      },
     ],
   },
   cacheComponents: true,

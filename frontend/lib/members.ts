@@ -10,6 +10,7 @@ export interface MemberPublicOut {
   id: number;
   first_name: string;
   last_name: string;
+  join_date: string;
   cover_image_url: string | null;
   roles: { id: number; name: MemberRole } | null;
   statuses: { id: number; name: MemberStatus } | null;

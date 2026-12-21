@@ -5,187 +5,77 @@ import clsx from "clsx";
 import MemberCard from "@/components/memberCard";
 import Pagination from "@/components/paginator";
 import { api_hub } from "@/lib/api";
-import { mockTeam as teamData } from "@/data/mockTeam";
+import type {
+  MemberPublicOut,
+  MemberRole,
+  MembersResponse,
+} from "@/lib/members";
 import styles from "./page.module.css";
 
-interface NamedRelation {
-  name?: string | null;
-}
-
-interface SourceProject {
-  name?: string | null;
-}
-
-interface SourceTeamMember {
-  id?: string | number;
-  slug?: string | null;
-  first_name?: string | null;
-  last_name?: string | null;
-  full_name?: string | null;
-  role?: string | NamedRelation | null;
-  roles?: string | NamedRelation | null;
-  status?: string | NamedRelation | null;
-  statuses?: string | NamedRelation | null;
-  degree?: string | null;
-  photo?: string | null;
-  cover_image_url?: string | null;
-  joinDate?: string | null;
-  join_date?: string | null;
-  projects?: Array<string | SourceProject> | null;
-}
-
-interface MembersResponse {
-  members?: SourceTeamMember[];
-}
-
+// Page-specific view model — only what MemberCard and the filters need.
 interface TeamMember {
-  id: string | number;
-  lastName: string;
+  id: number;
   firstName: string;
-  role: string;
-  status: string;
-  degree: string;
+  lastName: string;
   imageUrl: string;
-  projects: string[];
   teamDate: string;
+  role: MemberRole | null;
 }
 
-const filterOptions = ["Всі", "Керівник", "Ментор", "Учасник"] as const;
-type FilterOption = "Фільтри" | (typeof filterOptions)[number];
+const FILTERS: { label: string; role: MemberRole | null }[] = [
+  { label: "Всі", role: null },
+  { label: "Керівник", role: "manager" },
+  { label: "Ментор", role: "mentor" },
+  { label: "Учасник", role: "member" },
+];
 
-function getRelationName(value: string | NamedRelation | null | undefined) {
-  return typeof value === "string" ? value : (value?.name ?? "");
-}
+const MEMBERS_PER_PAGE = 12;
 
-function normalizeRole(value: string) {
-  const normalized = value.toLocaleLowerCase();
-
-  if (normalized.includes("керів") || normalized.includes("manager")) {
-    return "Керівник";
-  }
-  if (normalized.includes("ментор") || normalized.includes("mentor")) {
-    return "Ментор";
-  }
-  if (
-    normalized.includes("учас") ||
-    normalized.includes("студ") ||
-    normalized.includes("member")
-  ) {
-    return "Учасник";
-  }
-
-  return value || "Учасник";
-}
-
-function normalizeStatus(value: string) {
-  const normalized = value.toLocaleLowerCase();
-
-  if (normalized.includes("graduate") || normalized.includes("випуск")) {
-    return "Випускник";
-  }
-  if (normalized.includes("active") || normalized.includes("актив")) {
-    return "Активний";
-  }
-
-  return value || "Активний";
-}
-
-function transformForViewTeam(data: SourceTeamMember[] = []): TeamMember[] {
-  return data.map((member) => {
-    console.log("Transforming member:", member); // Debugging log
-
-    const firstName = member?.first_name ?? "";
-    const lastName = member?.last_name ?? "";
-    const rawRole = getRelationName(member.roles ?? member.role);
-    const rawStatus = getRelationName(member.statuses ?? member.status);
-
-    return {
-      id: member.id ?? `${lastName}-${firstName}`,
-      lastName: lastName || "",
-      firstName: firstName || "",
-      role: normalizeRole(rawRole),
-      status: normalizeStatus(rawStatus),
-      degree: member.degree ?? "",
-      imageUrl:
-        member.cover_image_url || member.photo || "/assets/img/case1.png",
-      projects: (member.projects ?? [])
-        .map((project) =>
-          typeof project === "string" ? project : (project.name ?? ""),
-        )
-        .filter(Boolean),
-      teamDate: member.join_date ?? member.joinDate ?? "01.10.2024",
-    };
-  });
-}
-
-async function getMembers(): Promise<SourceTeamMember[]> {
-  try {
-    const res = await api_hub.get<MembersResponse>("/api/members");
-    const data = res.data ?? res;
-    if (data && Array.isArray(data.members)) {
-      return data.members;
-    }
-    return teamData as SourceTeamMember[];
-  } catch (error) {
-    console.error("Error fetching team members (using mock fallback):", error);
-    return teamData as SourceTeamMember[];
-  }
+function transformForViewTeam(members: MemberPublicOut[]): TeamMember[] {
+  return members.map((m) => ({
+    id: m.id,
+    firstName: m.first_name,
+    lastName: m.last_name,
+    imageUrl: m.cover_image_url || "FALLBACK_IMAGE",
+    teamDate: new Date(m.join_date).toLocaleDateString("uk-UA"),
+    role: m.roles?.name ?? null,
+  }));
 }
 
 export default function TeamPage() {
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState<FilterOption>("Фільтри");
+  const [filter, setFilter] = useState<(typeof FILTERS)[number] | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     let isCancelled = false;
-
-    async function fetchMembers() {
-      try {
-        const fetchedMembers = await getMembers();
-        const normalized = transformForViewTeam(fetchedMembers);
-        if (!isCancelled) {
-          setTeamMembers(normalized);
-        }
-      } catch (error) {
-        console.error("Error fetching members:", error);
-        if (!isCancelled) {
-          setTeamMembers(transformForViewTeam(teamData as SourceTeamMember[]));
-        }
-      }
-    }
-
-    void fetchMembers();
-
+    api_hub
+      .get<MembersResponse>("/members")
+      .then((res) => {
+        if (!isCancelled)
+          setTeamMembers(transformForViewTeam(res.data.members ?? []));
+      })
+      .catch((error) => console.error("Error fetching team members:", error));
     return () => {
       isCancelled = true;
     };
   }, []);
 
-  const filteredMembers = useMemo(
-    () =>
-      teamMembers.filter((member) => {
-        const matchesStatus =
-          selected === "Фільтри" ||
-          selected === "Всі" ||
-          member.role === selected;
-        const fullName = `${member.lastName} ${member.firstName}`.toLowerCase();
-        const matchesSearch = fullName.includes(searchTerm.toLowerCase());
+  const filteredMembers = useMemo(() => {
+    const search = searchTerm.toLowerCase();
+    return teamMembers.filter(
+      (m) =>
+        (!filter?.role || m.role === filter.role) &&
+        `${m.lastName} ${m.firstName}`.toLowerCase().includes(search),
+    );
+  }, [filter, searchTerm, teamMembers]);
 
-        return matchesStatus && matchesSearch;
-      }),
-    [selected, searchTerm, teamMembers],
-  );
-
-  const membersPerPage = 12;
-  const totalPages = Math.ceil(filteredMembers.length / membersPerPage);
-  const indexOfLastMember = currentPage * membersPerPage;
-  const indexOfFirstMember = indexOfLastMember - membersPerPage;
+  const totalPages = Math.ceil(filteredMembers.length / MEMBERS_PER_PAGE);
   const displayedMembers = filteredMembers.slice(
-    indexOfFirstMember,
-    indexOfLastMember,
+    (currentPage - 1) * MEMBERS_PER_PAGE,
+    currentPage * MEMBERS_PER_PAGE,
   );
 
   function handlePageChange(pageNumber: number) {
@@ -193,8 +83,8 @@ export default function TeamPage() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleFilterChange(option: (typeof filterOptions)[number]) {
-    setSelected(option);
+  function handleFilterChange(option: (typeof FILTERS)[number]) {
+    setFilter(option);
     setCurrentPage(1);
     setIsOpen(false);
   }
@@ -225,18 +115,18 @@ export default function TeamPage() {
             className={clsx(styles.filterSelect, isOpen && styles.active)}
             onClick={() => setIsOpen(!isOpen)}
           >
-            <span>{selected}</span>
+            <span>{filter?.label ?? "Фільтри"}</span>
             <span className={styles.arrowIcon}></span>
           </div>
           {isOpen && (
             <ul className={styles.optionsList}>
-              {filterOptions.map((option) => (
+              {FILTERS.map((option) => (
                 <li
-                  key={option}
+                  key={option.label}
                   className={styles.optionItem}
                   onClick={() => handleFilterChange(option)}
                 >
-                  {option}
+                  {option.label}
                 </li>
               ))}
             </ul>

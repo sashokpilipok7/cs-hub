@@ -63,7 +63,7 @@ export default function Home() {
   useEffect(() => {
     let isCancelled = false;
     api_hub
-      .get<MembersResponse>("/api/members")
+      .get<MembersResponse>("/members")
       .then((res) => {
         if (!isCancelled) setMembers(res.data.members ?? []);
       })
