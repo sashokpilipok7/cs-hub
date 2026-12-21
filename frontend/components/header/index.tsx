@@ -23,8 +23,8 @@ type MenuItemType = {
 const menuItems: MenuItemType[] = [
   { name: "Головна", link: routes.home, icon: HomeIcon },
   { name: "Команда", link: routes.team, icon: TeamIcon },
-  { name: "Проєкти", link: routes.projects, icon: ProjectsIcon },
-  { name: "Діяльність", link: routes.activity, icon: ActivityIcon },
+  { name: "Адмін панель", link: routes.admin, icon: ProjectsIcon },
+  { name: "Апі документація", link: routes.api, icon: ActivityIcon },
   { name: "Контакти", link: routes.contacts, icon: ContactsIcon },
 ];
 
@@ -47,7 +47,7 @@ function Header() {
           <div className={styles["header-logo-image"]}>
             <Image src={Logo} alt="Logo" />
           </div>
-          <div className={styles["header-logo-text"]}>Цифрова кафедра</div>
+          <div className={styles["header-logo-text"]}>CS-HUB</div>
         </Link>
 
         <div
@@ -68,9 +68,6 @@ function Header() {
                 <li key={item.name} onClick={handleCloseMenu}>
                   <Link href={item.link}>
                     <span className={styles["menu-item-text"]}>
-                      <span className={styles["menu-icon"]}>
-                        <Image src={item.icon} alt="menu item" />
-                      </span>
                       {item.name}
                     </span>
                   </Link>
@@ -80,8 +77,6 @@ function Header() {
             </ul>
           </nav>
         </div>
-
-        <span className={styles["lang-switcher"]}>UA</span>
       </header>
     </div>
   );

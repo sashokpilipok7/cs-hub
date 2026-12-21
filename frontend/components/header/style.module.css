@@ -20,8 +20,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  width: 165px;
-  height: 50px;
+  max-width: 165px;
   gap: 16px;
   text-decoration: none;
 }
@@ -39,8 +38,6 @@
 }
 
 .header-logo-text {
-  width: 99px;
-  height: 36px;
   color: #ffffff;
   font-family: "Inter";
   font-size: 14px;
@@ -50,25 +47,16 @@
   text-transform: uppercase;
 }
 
-.menu-wrapper {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
 .menu {
   display: flex;
   align-items: center;
   box-sizing: border-box;
   height: 69px;
-  background: rgba(18, 15, 15, 0.1);
-  border-radius: 88px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 25px 68px;
 }
 
 .menu ul {
-  width: 542px;
+  max-width: 600px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -87,10 +75,11 @@
   line-height: 17px;
   text-transform: uppercase;
   list-style: none;
-}
-
-.menu li:hover {
-  text-shadow: 0.8px 0 0 currentColor;
+  margin-left: 2rem;
+  white-space: nowrap;
+  &:hover {
+    text-shadow: 0.8px 0 0 currentColor;
+  }
 }
 
 .menu li a {
@@ -108,34 +97,6 @@
   flex-direction: row;
   align-items: center;
   gap: 10px;
-}
-
-.menu-icon {
-  display: none;
-  width: 20px;
-  height: 20px;
-  overflow: hidden;
-}
-
-.menu-icon img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-
-.menu-li-line {
-  display: none;
-  margin-top: 8px;
-  width: 52px;
-  border-top: 2px solid rgba(56, 83, 222, 1);
-}
-
-.menu ul li a.active {
-  font-weight: 700;
-}
-
-.menu ul li a.active + .menu-li-line {
-  display: block;
 }
 
 .burger-btn {
@@ -175,47 +136,6 @@
   transform: translateY(-9.5px) rotate(-45deg);
 }
 
-@media (max-width: 1100px) {
-  .header-logo {
-    width: 124px;
-    height: 40px;
-    gap: 12px;
-  }
-
-  .header-logo-image {
-    width: 40px;
-    height: 40px;
-  }
-
-  .header-logo-text {
-    width: 72px;
-    height: 30px;
-    font-size: 12px;
-    line-height: 15px;
-  }
-
-  .menu {
-    height: 60px;
-    border-radius: 30px;
-    padding: 15px 28px;
-  }
-
-  .menu ul {
-    width: 422px;
-  }
-
-  .menu li {
-    height: 14px;
-    font-size: 12px;
-    line-height: 14px;
-  }
-
-  .menu-li-line {
-    margin-top: 7px;
-    width: 45px;
-  }
-}
-
 @media (max-width: 870px) {
   .headerBar {
     justify-content: space-between;
@@ -232,14 +152,6 @@
 
   :global(main) {
     padding-top: 80px;
-  }
-
-  :global(main > :first-child:not(section)) {
-    margin-top: 24px;
-  }
-
-  .lang-switcher {
-    display: none;
   }
 
   .headerBar.headerBgActive {
@@ -280,13 +192,12 @@
     border: none;
     z-index: 99;
     pointer-events: none;
-  }
-
-  .menu.active {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: all;
-    padding: 0.75rem;
+    &.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+      padding: 0.75rem;
+    }
   }
 
   .menu ul {
@@ -296,9 +207,10 @@
   }
 
   .menu li {
+    margin-left: 0;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 14px;
-    height: 44px;
+    min-height: 44px;
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -306,28 +218,6 @@
 
   .menu li a {
     padding-left: 26px;
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    border-radius: 14px;
-    &:focus,
-    &:hover {
-      background-color: #3a6df0;
-      box-shadow: 0 6px 15px rgba(41, 85, 217, 0.4);
-    }
-  }
-
-  .menu-icon {
-    display: block;
-  }
-
-  .menu ul li:has(a.active) {
-    background-color: rgba(43, 127, 255, 0.2);
-    border: none;
-  }
-
-  .menu ul li a.active + .menu-li-line {
-    display: none;
   }
 
   .burger-btn {
