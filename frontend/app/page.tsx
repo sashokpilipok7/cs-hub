@@ -94,7 +94,7 @@ export default function Home() {
             </Link>
           </div>
           <div className={styles.heroGraphic}>
-            <Image src={GlobusImage} alt="" priority />
+            <Image unoptimized src={GlobusImage} alt="" priority />
           </div>
         </div>
       </section>

@@ -38,7 +38,7 @@ function Header() {
       <header className={styles.headerBar}>
         <Link href="/" className={styles["header-logo"]}>
           <div className={styles["header-logo-image"]}>
-            <Image src={Logo} alt="Logo" />
+            <Image src={Logo} alt="Logo" unoptimized />
           </div>
           <div className={styles["header-logo-text"]}>CS-HUB</div>
         </Link>
