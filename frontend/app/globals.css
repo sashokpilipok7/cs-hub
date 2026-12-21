@@ -1,6 +1,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --bg-dark: #000;
+  --bg-darker: #050510;
 }
 
 @media (prefers-color-scheme: dark) {

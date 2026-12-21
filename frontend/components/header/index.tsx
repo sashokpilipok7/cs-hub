@@ -8,24 +8,17 @@ import clsx from "clsx";
 import Logo from "@/assets/img/logo.png";
 import styles from "./style.module.css";
 
-import HomeIcon from "@/assets/menu-icons/home-icon.png";
-import TeamIcon from "@/assets/menu-icons/team-icon.png";
-import ProjectsIcon from "@/assets/menu-icons/projects-icon.png";
-import ActivityIcon from "@/assets/menu-icons/activity-icon.png";
-import ContactsIcon from "@/assets/menu-icons/contacts-icon.png";
-
 type MenuItemType = {
   name: string;
   link: string;
-  icon: StaticImageData;
 };
 
 const menuItems: MenuItemType[] = [
-  { name: "Головна", link: routes.home, icon: HomeIcon },
-  { name: "Команда", link: routes.team, icon: TeamIcon },
-  { name: "Адмін панель", link: routes.admin, icon: ProjectsIcon },
-  { name: "Апі документація", link: routes.api, icon: ActivityIcon },
-  { name: "Контакти", link: routes.contacts, icon: ContactsIcon },
+  { name: "Головна", link: routes.home },
+  { name: "Команда", link: routes.team },
+  { name: "Адмін панель", link: routes.admin },
+  { name: "Документація", link: routes.api },
+  { name: "Контакти", link: routes.contacts },
 ];
 
 function Header() {
