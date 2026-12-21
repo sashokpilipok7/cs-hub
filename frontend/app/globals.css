@@ -3,6 +3,7 @@
   --foreground: #171717;
   --bg-dark: #000;
   --bg-darker: #050510;
+  --primary-blue: #3a6df0;
 }
 
 @media (prefers-color-scheme: dark) {
