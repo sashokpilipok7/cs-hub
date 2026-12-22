@@ -31,7 +31,7 @@ body {
   flex-direction: column;
   color: #ffffff;
   background: #000000;
-  font-family: "Inter", sans-serif;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

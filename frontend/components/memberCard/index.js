@@ -3,7 +3,6 @@ import styles from "./style.module.css";
 
 const MemberCard = ({ member }) => {
   const { firstName, lastName, teamDate, imageUrl } = member;
-  console.log(member, "member");
   return (
     <article className={styles.card}>
       <div className={styles.imageContainer}>
@@ -13,6 +12,7 @@ const MemberCard = ({ member }) => {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className={styles.image}
+          unoptimized
         />
       </div>
 
