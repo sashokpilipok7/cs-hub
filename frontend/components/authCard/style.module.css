@@ -24,7 +24,7 @@
     border-radius: 10px;
     background-color: var(--surface);
     box-shadow: 6px 5px 125px rgba(0, 0, 0, 0.2);
-    color: var(--primary-blue);
+    color: var(--text-dark);
     color-scheme: light;
   }
 
@@ -55,7 +55,7 @@
 
     &:hover,
     &:focus-visible {
-      background-color: var(--primary-blue-hover);
+      background-color: var(--text-dark);
       color: var(--surface);
     }
   }
