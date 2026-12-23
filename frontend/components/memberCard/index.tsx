@@ -1,8 +1,18 @@
 import Image from "next/image";
 import styles from "./style.module.css";
 
-const MemberCard = ({ member }) => {
+interface MemberCardProps {
+  member: {
+    firstName: string;
+    lastName: string;
+    teamDate: string;
+    imageUrl: string;
+  };
+}
+
+export default function MemberCard({ member }: MemberCardProps) {
   const { firstName, lastName, teamDate, imageUrl } = member;
+
   return (
     <article className={styles.card}>
       <div className={styles.imageContainer}>
@@ -30,6 +40,4 @@ const MemberCard = ({ member }) => {
       </div>
     </article>
   );
-};
-
-export default MemberCard;
+}
