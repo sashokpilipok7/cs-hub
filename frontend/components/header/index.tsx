@@ -16,7 +16,7 @@ type MenuItemType = {
 const menuItems: MenuItemType[] = [
   { name: "Головна", link: routes.home },
   { name: "Команда", link: routes.team },
-  { name: "Адмін панель", link: routes.admin },
+  { name: "Адмін панель", link: routes.adminLogin },
   { name: "Документація", link: routes.api },
   { name: "Контакти", link: routes.contacts },
 ];

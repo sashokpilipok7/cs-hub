@@ -1,0 +1,13 @@
+.wrapper {
+  & .submit {
+    align-self: center;
+    margin-top: 6px;
+  }
+
+  & .message {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+  }
+}

@@ -1,0 +1,79 @@
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 25px 30px;
+  background: url("../../assets/img/auth-bg.svg") no-repeat center / cover;
+
+  & .container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 1170px;
+  }
+
+  & .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 510px;
+    min-height: 610px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--surface);
+    box-shadow: 6px 5px 125px rgba(0, 0, 0, 0.2);
+    color: var(--primary-blue);
+    color-scheme: light;
+  }
+
+  & .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px 50px;
+  }
+
+  & .title {
+    margin-bottom: 40px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  & .footer {
+    padding: 30px 16px;
+    background-color: var(--surface-muted);
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--primary-blue-hover);
+      color: var(--surface);
+    }
+  }
+
+  @media (max-width: 870px) {
+    padding-top: 120px;
+    min-height: 75vh;
+
+    & .container {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding-inline: 16px;
+
+    & .body {
+      padding: 40px 24px;
+    }
+  }
+}

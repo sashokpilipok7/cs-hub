@@ -4,6 +4,16 @@
   --bg-dark: #000;
   --bg-darker: #050510;
   --primary-blue: #3a6df0;
+  --primary-blue-hover: #2f5bd0;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f5;
+  --surface-field: #fbfbfb;
+  --border-light: #ebebeb;
+  --border-light-hover: #e3e3e3;
+  --text-dark: #192a3e;
+  --text-muted: #707683;
+  --text-placeholder: #b9b9b9;
+  --danger: #ff7575;
 }
 
 @media (prefers-color-scheme: dark) {
