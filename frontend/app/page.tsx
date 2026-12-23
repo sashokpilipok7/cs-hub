@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-import { HERO_PREVIEW_LIMIT } from "@/constants";
+import { HERO_PREVIEW_LIMIT, routes } from "@/constants";
 import { api_hub } from "@/lib/api";
 import {
   getMemberMetrics,
@@ -89,7 +89,10 @@ export default function Home() {
               навички, досвід та проєкти. Синхронізація з АСУ, Github Projects
               та журналом успішності.{" "}
             </p>
-            <Link href="/admin" className={clsx(styles.pillButton, "mt-3")}>
+            <Link
+              href={routes.adminLogin}
+              className={clsx(styles.pillButton, "mt-3")}
+            >
               До адмінки →
             </Link>
           </div>
@@ -135,7 +138,7 @@ export default function Home() {
               <Link href="/api/docs" className={styles.pillLink}>
                 API Docs
               </Link>
-              <Link href="/admin" className={styles.pillButton}>
+              <Link href={routes.adminLogin} className={styles.pillButton}>
                 До адмінки →
               </Link>
             </div>
