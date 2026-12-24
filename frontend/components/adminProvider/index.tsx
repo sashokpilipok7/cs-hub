@@ -33,6 +33,11 @@ import "@mantine/core/styles/SimpleGrid.css";
 import "@mantine/core/styles/Stack.css";
 import "@mantine/core/styles/Text.css";
 import "@mantine/core/styles/Title.css";
+import "@mantine/core/styles/Group.css";
+import "@mantine/core/styles/Badge.css";
+import "@mantine/core/styles/Table.css";
+import "@mantine/core/styles/Overlay.css";
+import "@mantine/core/styles/LoadingOverlay.css";
 
 import styles from "./style.module.css";
 

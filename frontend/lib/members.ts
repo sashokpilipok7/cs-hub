@@ -45,3 +45,24 @@ export function getMemberMetrics(members: MemberPublicOut[]): MemberMetrics {
     skills: countUnique(members.map((m) => m.skills ?? [])),
   };
 }
+
+export interface MemberFilters {
+  search: string;
+  role: MemberRole | null;
+  status: MemberStatus | null;
+}
+
+export function filterMembers(
+  members: MemberPublicOut[],
+  { search, role, status }: MemberFilters,
+): MemberPublicOut[] {
+  const query = search.trim().toLowerCase();
+  return members.filter(
+    (m) =>
+      (!role || m.roles?.name === role) &&
+      (!status || m.statuses?.name === status) &&
+      `${m.last_name} ${m.first_name} ${m.last_name}`
+        .toLowerCase()
+        .includes(query),
+  );
+}

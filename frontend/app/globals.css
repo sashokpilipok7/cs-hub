@@ -14,6 +14,12 @@
   --text-muted: #707683;
   --text-placeholder: #b9b9b9;
   --danger: #ff7575;
+  --status-active: #1f7a5f;
+  --status-active-bg: #e0f5ee;
+  --status-graduate: #2e5584;
+  --status-graduate-bg: #dcf3ff;
+  --status-inactive: #707683;
+  --status-inactive-bg: #ebebeb;
 }
 
 @media (prefers-color-scheme: dark) {

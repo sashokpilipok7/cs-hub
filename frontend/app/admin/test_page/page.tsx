@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import MemberListPage from "@/components/memberListPage";
 import LoginPage from "../login/page";
 import RegisterPage from "../register/page";
 
@@ -10,6 +11,7 @@ export default function TestPage() {
     <>
       <LoginPage />
       <RegisterPage />
+      <MemberListPage />
     </>
   );
 }
