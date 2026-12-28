@@ -3,6 +3,9 @@ from typing import Optional, Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, AfterValidator
 
+from schemas.member_parts import MemberRoleOut, MemberStatusOut
+
+
 class MemberBase(BaseModel):
     first_name: str
     last_name: str
@@ -48,3 +51,19 @@ class MemberAdminOut(MemberPublicOut):
     birth_date: Optional[date] = None
     created_at: datetime
     updated_at: datetime
+
+
+class NamedRefOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+
+
+class MemberDetailOut(MemberPublicOut):
+    roles: MemberRoleOut
+    statuses: MemberStatusOut
+    projects: list[NamedRefOut]
+    skills: list[NamedRefOut]
+    languages: list[NamedRefOut]
+

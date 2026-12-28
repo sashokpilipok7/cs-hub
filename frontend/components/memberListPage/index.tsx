@@ -28,7 +28,7 @@ export default function MemberListPage() {
     api_hub
       .get<MembersResponse>("/members", { signal: controller.signal })
       .then(({ data }) => {
-        setMembers(data.members);
+        setMembers(data);
         setHasError(false);
       })
       .catch(() => {

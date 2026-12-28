@@ -14,7 +14,9 @@ from database.models import (
     MemberStatusEnum,
     MemberStatusModel,
 )
-from schemas.members import MemberCreate, MemberPublicOut
+from routes.faculty import router as faculty_router
+from routes.member_parts import router as member_parts_router
+from schemas.members import MemberCreate, MemberPublicOut, MemberDetailOut
 
 app = FastAPI(
     title="Next.js + FastAPI",
@@ -31,13 +33,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(faculty_router)
+app.include_router(member_parts_router)
+
 
 @app.get("/health")
 async def health_check(db: AsyncSession = Depends(get_db)):
     return {"status": "ok"}
 
 
-@app.get("/members")
+@app.get("/members", response_model=list[MemberDetailOut])
 async def get_members(db: AsyncSession = Depends(get_db)):
     members = await db.scalars(
         select(MemberModel)
@@ -46,13 +51,12 @@ async def get_members(db: AsyncSession = Depends(get_db)):
             joinedload(MemberModel.statuses),
             selectinload(MemberModel.projects),
             selectinload(MemberModel.skills),
-            selectinload(MemberModel.publications),
             selectinload(MemberModel.languages),
         )
         .order_by(MemberModel.id)
     )
-    members = members.all()
-    return {"members": members}
+
+    return members.all()
 
 
 @app.post(

@@ -19,9 +19,7 @@ export interface MemberPublicOut {
   languages: NamedRefOut[];
 }
 
-export interface MembersResponse {
-  members: MemberPublicOut[];
-}
+export type MembersResponse = MemberPublicOut[];
 
 export interface MemberMetrics {
   total: number;

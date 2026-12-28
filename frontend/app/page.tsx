@@ -65,7 +65,7 @@ export default function Home() {
     api_hub
       .get<MembersResponse>("/members")
       .then((res) => {
-        if (!isCancelled) setMembers(res.data.members ?? []);
+        if (!isCancelled) setMembers(res.data ?? []);
       })
       .catch((error) => console.warn("Hub API not responding:", error));
     return () => {

@@ -54,8 +54,7 @@ export default function TeamPage() {
     api_hub
       .get<MembersResponse>("/members")
       .then((res) => {
-        if (!isCancelled)
-          setTeamMembers(transformForViewTeam(res.data.members ?? []));
+        if (!isCancelled) setTeamMembers(transformForViewTeam(res.data ?? []));
       })
       .catch((error) => console.error("Error fetching team members:", error));
     return () => {
