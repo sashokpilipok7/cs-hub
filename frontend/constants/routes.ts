@@ -5,6 +5,7 @@ type Route = {
   adminLogin: string;
   adminRegister: string;
   adminMembers: string;
+  adminMemberCreate: string;
   api: string;
   contacts: string;
 };
@@ -16,6 +17,7 @@ export const routes: Route = {
   adminLogin: "/admin/login",
   adminRegister: "/admin/register",
   adminMembers: "/admin/members",
+  adminMemberCreate: "/admin/members/create",
   api: "/api/docs",
   contacts: "/contacts",
 };

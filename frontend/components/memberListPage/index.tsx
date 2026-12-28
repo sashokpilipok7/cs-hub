@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Alert, LoadingOverlay, Title } from "@mantine/core";
+import Link from "next/link";
+import { Alert, Button } from "@mantine/core";
+import AdminPage from "@/components/adminPage";
 import MemberListFilter from "@/components/memberListFilter";
 import MemberTable from "@/components/memberTable";
 import { api_hub } from "@/lib/api";
@@ -11,7 +13,7 @@ import {
   type MemberPublicOut,
   type MembersResponse,
 } from "@/lib/members";
-import styles from "./style.module.css";
+import { routes } from "@/constants";
 import { PER_PAGE_VALUES } from "@/constants/helpers";
 
 const INITIAL_FILTERS: MemberFilters = { search: "", role: null, status: null };
@@ -50,25 +52,27 @@ export default function MemberListPage() {
   }
 
   return (
-    <main className={styles.main}>
-      <div className={styles.container}>
-        <LoadingOverlay visible={isLoading} />
-        <Title order={1} className={styles.title}>
-          Список учасників
-        </Title>
-        {hasError && (
-          <Alert role="alert">
-            Не вдалося завантажити учасників. Спробуйте оновити сторінку
-          </Alert>
-        )}
-        <MemberListFilter value={filters} onChange={handleFiltersChange} />
-        <MemberTable
-          data={filteredMembers}
-          isLoading={isLoading}
-          perPage={perPage}
-          onTablePageLengthChange={setPerPage}
-        />
-      </div>
-    </main>
+    <AdminPage
+      title="Список учасників"
+      isLoading={isLoading}
+      action={
+        <Button component={Link} href={routes.adminMemberCreate}>
+          Додати учасника
+        </Button>
+      }
+    >
+      {hasError && (
+        <Alert role="alert">
+          Не вдалося завантажити учасників. Спробуйте оновити сторінку
+        </Alert>
+      )}
+      <MemberListFilter value={filters} onChange={handleFiltersChange} />
+      <MemberTable
+        data={filteredMembers}
+        isLoading={isLoading}
+        perPage={perPage}
+        onTablePageLengthChange={setPerPage}
+      />
+    </AdminPage>
   );
 }
