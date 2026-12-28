@@ -69,6 +69,13 @@ class MemberModel(Base):
     roles: Mapped["MemberRoleModel"] = relationship("MemberRoleModel", back_populates="members")
     status_id: Mapped[int] = mapped_column(ForeignKey("member_statuses.id", ondelete="CASCADE"), nullable=False)
     statuses: Mapped["MemberStatusModel"] = relationship("MemberStatusModel", back_populates="members")
+    club_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("clubs.id", ondelete="SET NULL", name="fk_members_club_id_clubs", use_alter=True),
+        nullable=True,
+    )
+    club: Mapped[Optional["ClubModel"]] = relationship(
+        "ClubModel", back_populates="members", foreign_keys=[club_id]
+    )
     publications: Mapped["MemberPublicationModel"] = relationship("MemberPublicationModel", back_populates="member", passive_deletes=True)
     skills: Mapped[List["SkillModel"]] = relationship(secondary=member_skills_table)
     languages: Mapped[List["LanguageModel"]] = relationship(secondary=member_languages_table)

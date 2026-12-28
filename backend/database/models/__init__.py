@@ -2,4 +2,4 @@ from database.models.member_parts import MemberRoleModel, MemberStatusModel, Mem
 from database.models.members import MemberModel
 from database.models.projects import SkillModel, ProjectModel, LanguageLevelEnum, LanguageModel, SkillEnum, SkillModel
 from database.models.users import UserModel, UserRoleEnum
-from database.models.faculty import FacultyModel
+from database.models.faculty import ClubModel, FacultyModel

@@ -1,11 +1,20 @@
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload, selectinload
 
 from database import get_db
-from database.models import MemberModel
+from database.models import (
+    ClubModel,
+    MemberModel,
+    MemberRoleEnum,
+    MemberRoleModel,
+    MemberStatusEnum,
+    MemberStatusModel,
+)
+from schemas.members import MemberCreate, MemberPublicOut
 
 app = FastAPI(
     title="Next.js + FastAPI",
@@ -44,3 +53,57 @@ async def get_members(db: AsyncSession = Depends(get_db)):
     )
     members = members.all()
     return {"members": members}
+
+
+@app.post(
+    "/members",
+    response_model=MemberPublicOut,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_member(payload: MemberCreate, db: AsyncSession = Depends(get_db)):
+    # Without explicit ids a new member defaults to the "member" role and "active" status.
+    role_id = await db.scalar(
+        select(MemberRoleModel.id).where(
+            MemberRoleModel.name == MemberRoleEnum.MEMBER
+            if payload.role_id is None
+            else MemberRoleModel.id == payload.role_id
+        )
+    )
+    if role_id is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Member role not found")
+
+    status_id = await db.scalar(
+        select(MemberStatusModel.id).where(
+            MemberStatusModel.name == MemberStatusEnum.ACTIVE
+            if payload.status_id is None
+            else MemberStatusModel.id == payload.status_id
+        )
+    )
+    if status_id is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Member status not found")
+
+    if payload.club_id is not None and not await db.scalar(
+        select(ClubModel.id).where(ClubModel.id == payload.club_id)
+    ):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Club not found")
+
+    if await db.scalar(select(MemberModel.id).where(MemberModel.email == payload.email)):
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "Member with this email already exists"
+        )
+
+    member = MemberModel(
+        **payload.model_dump(exclude={"role_id", "status_id"}),
+        role_id=role_id,
+        status_id=status_id,
+    )
+    db.add(member)
+    try:
+        await db.commit()
+    except IntegrityError as error:
+        await db.rollback()
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "Member conflicts with existing data"
+        ) from error
+
+    return member
