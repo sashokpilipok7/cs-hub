@@ -103,6 +103,7 @@ async def login_user(
         )
         await db.commit()
     except SQLAlchemyError as error:
+        print(error, "login error")
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

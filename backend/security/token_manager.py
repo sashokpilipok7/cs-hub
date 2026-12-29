@@ -7,7 +7,7 @@ from exceptions import TokenExpiredError, InvalidTokenError
 
 
 class JWTAuthManager():
-    _ACCESS_KEY_TIMEDELTA_MINUTES = 10
+    _ACCESS_KEY_TIMEDELTA_MINUTES = 60
     _REFRESH_KEY_TIMEDELTA_MINUTES = 60 * 24 * 7
 
     def __init__(self, secret_key_access: str, secret_key_refresh: str, algorithm: str):

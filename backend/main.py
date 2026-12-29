@@ -18,6 +18,9 @@ from routes.faculty import router as faculty_router
 from routes.member_parts import router as member_parts_router
 from routes.users import router as users_router
 from schemas.members import MemberCreate, MemberPublicOut, MemberDetailOut
+from security.http import get_token, check_is_authorized
+from security.token_manager import JWTAuthManager
+from config.dependencies import get_jwt_auth_manager, get_settings
 
 app = FastAPI(
     title="Next.js + FastAPI",
@@ -45,7 +48,8 @@ async def health_check(db: AsyncSession = Depends(get_db)):
 
 
 @app.get("/members", response_model=list[MemberDetailOut])
-async def get_members(db: AsyncSession = Depends(get_db)):
+async def get_members(db: AsyncSession = Depends(get_db), token: str = Depends(get_token), jwt_manager: JWTAuthManager = Depends(get_jwt_auth_manager)):
+    await check_is_authorized(token, jwt_manager, db)
     members = await db.scalars(
         select(MemberModel)
         .options(

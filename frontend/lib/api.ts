@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getAuthToken } from "./auth";
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -6,4 +7,15 @@ export const api = axios.create({
 
 export const api_hub = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_HUB,
+  timeout: 10000,
 });
+
+api_hub.interceptors.request.use(
+  (req) => {
+    const token = getAuthToken();
+    req.headers.Authorization = `Bearer ${token}` || "";
+
+    return req;
+  },
+  (error) => Promise.reject(error),
+);

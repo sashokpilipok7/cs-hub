@@ -25,3 +25,17 @@ export const validateNewPassword = (value: string): Nullable<string> =>
   value.length >= PASSWORD_MIN_LENGTH
     ? null
     : `Щонайменше ${PASSWORD_MIN_LENGTH} символів`;
+
+export function getAuthToken() {
+  return localStorage.getItem("token");
+}
+
+export function setAuthToken(token: string) {
+  localStorage.setItem("token", token);
+}
+
+export function removeAuthToken() {
+  localStorage.removeItem("token");
+}
+
+export const isAuth = () => !!getAuthToken();

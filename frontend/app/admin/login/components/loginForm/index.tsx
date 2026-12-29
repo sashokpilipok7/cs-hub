@@ -7,6 +7,8 @@ import { useForm } from "@mantine/form";
 import { validateEmail, validateRequired } from "@/lib/auth";
 import { getAuthErrorMessage } from "@/lib/errors";
 import { routes } from "@/constants";
+import { api_hub } from "@/lib/api";
+import { setAuthToken } from "@/lib/auth";
 import styles from "./style.module.css";
 
 export interface LoginPayload {
@@ -25,10 +27,9 @@ export default function LoginForm() {
   async function handleSubmit({ email, password }: LoginPayload) {
     setError(null);
     try {
-      await setTimeout(
-        () => console.log({ email: email.trim(), password }),
-        500,
-      );
+      const { data } = await api_hub.post("/login", { email, password });
+      setAuthToken(data?.access_token);
+      localStorage.setItem("refresh_token", data.refresh_token);
       form.reset();
       router.push(routes.adminMembers);
     } catch (err) {
