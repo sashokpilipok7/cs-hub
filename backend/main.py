@@ -16,6 +16,7 @@ from database.models import (
 )
 from routes.faculty import router as faculty_router
 from routes.member_parts import router as member_parts_router
+from routes.users import router as users_router
 from schemas.members import MemberCreate, MemberPublicOut, MemberDetailOut
 
 app = FastAPI(
@@ -35,6 +36,7 @@ app.add_middleware(
 
 app.include_router(faculty_router)
 app.include_router(member_parts_router)
+app.include_router(users_router)
 
 
 @app.get("/health")

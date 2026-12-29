@@ -1,10 +1,23 @@
 import enum
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from typing import List, Optional
 
-from sqlalchemy import Boolean, DateTime, Enum, Integer, String, func, true
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    func,
+    true,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+from security.passwords import hash_password, verify_password
+from security.utils import generate_secure_token
 
 
 class UserRoleEnum(str, enum.Enum):
@@ -40,6 +53,41 @@ class UserModel(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )
 
+    activation_token: Mapped[Optional["ActivationTokenModel"]] = relationship(
+        "ActivationTokenModel",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
+    password_reset_token: Mapped[Optional["PasswordResetTokenModel"]] = relationship(
+        "PasswordResetTokenModel",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
+    refresh_tokens: Mapped[List["RefreshTokenModel"]] = relationship(
+        "RefreshTokenModel",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
+
+    @classmethod
+    def create(cls, first_name: str, last_name: str, email: str, raw_password: str) -> "UserModel":
+        user = cls(first_name=first_name, last_name=last_name, email=email, is_active=True)
+        user.password = raw_password
+        return user
+
+    @property
+    def password(self) -> None:
+        raise AttributeError("Password is write-only. Use verify_password() to check it.")
+
+    @password.setter
+    def password(self, raw_password: str) -> None:
+        self._hashed_password = hash_password(raw_password)
+
+    def verify_password(self, raw_password: str) -> bool:
+        return verify_password(raw_password, self._hashed_password)
 
 
 class TokenBaseModel(Base):
@@ -95,7 +143,7 @@ class RefreshTokenModel(TokenBaseModel):
     )
 
     @classmethod
-    def create(cls, user_id: int | Mapped[int], days_valid: int, token: str) -> "RefreshTokenModel":
+    def create(cls, user_id: int, days_valid: int, token: str) -> "RefreshTokenModel":
         expires_at = datetime.now(timezone.utc) + timedelta(days=days_valid)
         return cls(user_id=user_id, expires_at=expires_at, token=token)
 

@@ -85,95 +85,6 @@ async def register(
         )
 
     return UserRegistrationResponseSchema.model_validate(user)
-
-@router.post(
-    "/password-reset/request/",
-    response_model=MessageResponseSchema,
-    summary="Request Password Reset Token",
-    description=(
-        "Allows a user to request a password reset token. If the user exists and is active, "
-        "a new password reset token will be generated and any existing tokens will be invalidated."
-    ),
-    status_code=status.HTTP_200_OK,
-)
-async def request_password_reset_token(
-    data: PasswordResetRequestSchema,
-    db: AsyncSession = Depends(get_db),
-) -> MessageResponseSchema:
-    stmt = select(UserModel).where(UserModel.email == data.email)
-    result = await db.execute(stmt)
-    user = result.scalars().first()
-
-    if not user:
-        return MessageResponseSchema(
-            message="If you are registered, you will receive an email with instructions."
-        )
-
-    await db.execute(delete(PasswordResetTokenModel).where(PasswordResetTokenModel.user_id == user.id))
-
-    reset_token = PasswordResetTokenModel(user_id=cast(int, user.id))
-    db.add(reset_token)
-    await db.commit()
-
-    return MessageResponseSchema(
-        message="If you are registered, you will receive an email with instructions."
-    )
-
-
-@router.post(
-    "/reset-password/complete/",
-    response_model=MessageResponseSchema,
-    summary="Reset User Password",
-    description="Reset a user's password if a valid token is provided.",
-    status_code=status.HTTP_200_OK,
-)
-async def reset_password(
-    data: PasswordResetCompleteRequestSchema,
-    db: AsyncSession = Depends(get_db),
-) -> MessageResponseSchema:
-    stmt = select(UserModel).where(UserModel.email == data.email)
-    result = await db.execute(stmt)
-    user = result.scalars().first()
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid email or token."
-        )
-
-    token_stmt = select(PasswordResetTokenModel).where(PasswordResetTokenModel.user_id == user.id)
-    token_result = await db.execute(token_stmt)
-    token_record = token_result.scalars().first()
-
-    if not token_record:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid email or token."
-        )
-
-    expires_at = cast(datetime, token_record.expires_at).replace(tzinfo=timezone.utc)
-    if token_record.token != data.token or expires_at < datetime.now(timezone.utc):
-        await db.delete(token_record)
-        await db.commit()
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid email or token."
-        )
-
-    try:
-        user.password = data.password
-        db.add(user)
-        await db.delete(token_record)
-        await db.commit()
-    except SQLAlchemyError:
-        await db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred while resetting the password."
-        )
-
-    return MessageResponseSchema(message="Password reset successfully.")
-
-
 @router.post(
     "/login/",
     response_model=UserLoginResponseSchema,
@@ -185,7 +96,7 @@ async def login_user(
     login_data: UserLoginRequestSchema,
     db: AsyncSession = Depends(get_db),
     settings: BaseAppSettings = Depends(get_settings),
-    jwt_manager= Depends(get_jwt_auth_manager),
+    jwt_manager = Depends(get_jwt_auth_manager),
 ) -> UserLoginResponseSchema:
     stmt = select(UserModel).where(UserModel.email == login_data.email)
     result = await db.execute(stmt)
@@ -195,6 +106,12 @@ async def login_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
+        )
+
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="User account is not activated.",
         )
 
     jwt_refresh_token = jwt_manager.create_refresh_token({"user_id": user.id})
@@ -220,48 +137,4 @@ async def login_user(
         access_token=jwt_access_token,
         refresh_token=jwt_refresh_token,
     )
-
-
-@router.post(
-    "/refresh/",
-    response_model=TokenRefreshResponseSchema,
-    summary="Refresh Access Token",
-    description="Refresh the access token using a valid refresh token.",
-    status_code=status.HTTP_200_OK,
-)
-async def refresh_access_token(
-    token_data: TokenRefreshRequestSchema,
-    db: AsyncSession = Depends(get_db),
-    jwt_manager = Depends(get_jwt_auth_manager),
-) -> TokenRefreshResponseSchema:
-
-    try:
-        decoded_token = jwt_manager.decode_refresh_token(token_data.refresh_token)
-        user_id = decoded_token.get("user_id")
-    except BaseSecurityError as error:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(error),
-        )
-
-    stmt = select(RefreshTokenModel).where(RefreshTokenModel.token == token_data.refresh_token)
-    result = await db.execute(stmt)
-    refresh_token_record = result.scalars().first()
-    if not refresh_token_record:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Refresh token not found.",
-        )
-
-    stmt = select(UserModel).where(UserModel.id == user_id)
-    result = await db.execute(stmt)
-    user = result.scalars().first()
-    if not user or refresh_token_record.user.id != user_id:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found.",
-        )
-
-    new_access_token = jwt_manager.create_access_token({"user_id": user_id})
-
-    return TokenRefreshResponseSchema(access_token=new_access_token)
+RefreshResponseSchema(access_token=new_access_token)
