@@ -35,11 +35,6 @@ class UserRegistrationResponseSchema(BaseModel):
     first_name: str
     last_name: str
     role: UserRoleEnum
-    is_active: bool
-
-
-class UserActivationRequestSchema(UserEmailBase):
-    token: str
 
 
 class PasswordResetRequestSchema(UserEmailBase):

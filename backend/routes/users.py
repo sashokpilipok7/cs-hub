@@ -1,43 +1,28 @@
-from datetime import datetime, timezone
-from typing import cast
+from datetime import timedelta
 
-from fastapi import APIRouter, Depends, status, HTTPException
-from flake8.formatting import default
-from sqlalchemy import select, delete
-from sqlalchemy.exc import SQLAlchemyError
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.concurrency import run_in_threadpool
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import Session, joinedload
 
-from config import get_jwt_auth_manager, get_settings, BaseAppSettings
-from database import (
-    get_db,
-    UserModel,
-    UserGroupModel,
-    UserGroupEnum,
-    ActivationTokenModel,
-    PasswordResetTokenModel,
-    RefreshTokenModel
-)
-from exceptions import BaseSecurityError
-from schemas import (
+from config import BaseAppSettings, get_jwt_auth_manager, get_settings
+from database import get_db
+from database.models import RefreshTokenModel, UserModel
+from schemas.users import (
+    UserLoginRequestSchema,
+    UserLoginResponseSchema,
     UserRegistrationRequestSchema,
     UserRegistrationResponseSchema,
-    UserActivationRequestSchema,
-    MessageResponseSchema,
-    PasswordResetRequestSchema,
-    PasswordResetCompleteRequestSchema,
-    UserLoginResponseSchema,
-    UserLoginRequestSchema,
-    TokenRefreshRequestSchema,
-    TokenRefreshResponseSchema
 )
-from security.passwords import hash_password, verify_password
+from security.token_manager import JWTAuthManager
+from security.utils import generate_secure_token
 
 router = APIRouter(tags=["users"])
 
 
 @router.post(
-    "/register/",
+    "/register",
     response_model=UserRegistrationResponseSchema,
     summary="User Registration",
     description="Register a new user with an email and password.",
@@ -47,46 +32,42 @@ async def register(
     user_data: UserRegistrationRequestSchema,
     db: AsyncSession = Depends(get_db),
 ) -> UserRegistrationResponseSchema:
-    existing_user_stmt = select(UserModel).where(UserModel.email == user_data.email)
-    existing_user_result = await db.execute(existing_user_stmt)
-    if existing_user_result.scalars().first():
+    if await db.scalar(select(UserModel.id).where(UserModel.email == user_data.email)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=f"A user with this email {user_data.email} already exists."
+            detail="A user with this email already exists.",
         )
 
-    user_group_stmt = select(UserGroupModel).where(UserGroupModel.name == UserGroupEnum.USER)
-    user_group_result = await db.execute(user_group_stmt)
-    user_group = user_group_result.scalars().first()
-    if not user_group:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred during user creation."
-        )
+    # bcrypt is CPU-heavy, so keep it off the event loop.
+    user = await run_in_threadpool(
+        UserModel.create,
+        first_name=user_data.first_name,
+        last_name=user_data.last_name,
+        email=user_data.email,
+        raw_password=user_data.password,
+    )
 
     try:
-        user = UserModel.create(
-            email=user_data.email,
-            raw_password=user_data.password,
-            group_id=cast(int, user_group.id),
-        )
         db.add(user)
-        await db.flush()
-
-        activation_token = ActivationTokenModel(user_id=cast(int, user.id))
-        db.add(activation_token)
         await db.commit()
-        await db.refresh(user)
-    except SQLAlchemyError:
+    except IntegrityError as error:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A user with this email already exists.",
+        ) from error
+    except SQLAlchemyError as error:
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred during user creation."
-        )
+            detail="An error occurred during user creation.",
+        ) from error
 
     return UserRegistrationResponseSchema.model_validate(user)
+
+
 @router.post(
-    "/login/",
+    "/login",
     response_model=UserLoginResponseSchema,
     summary="User Login",
     description="Authenticate a user and return access and refresh tokens.",
@@ -96,45 +77,39 @@ async def login_user(
     login_data: UserLoginRequestSchema,
     db: AsyncSession = Depends(get_db),
     settings: BaseAppSettings = Depends(get_settings),
-    jwt_manager = Depends(get_jwt_auth_manager),
+    jwt_manager: JWTAuthManager = Depends(get_jwt_auth_manager),
 ) -> UserLoginResponseSchema:
-    stmt = select(UserModel).where(UserModel.email == login_data.email)
-    result = await db.execute(stmt)
-    user = result.scalars().first()
+    user = await db.scalar(select(UserModel).where(UserModel.email == login_data.email))
 
-    if not user or not user.verify_password(login_data.password):
+    if not user or not await run_in_threadpool(user.verify_password, login_data.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
         )
 
-    if not user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="User account is not activated.",
-        )
-
-    jwt_refresh_token = jwt_manager.create_refresh_token({"user_id": user.id})
+    # "jti" keeps tokens unique when a user logs in twice within the same second.
+    jwt_refresh_token = jwt_manager.create_refresh_token(
+        {"user_id": user.id, "jti": generate_secure_token()},
+        expires_delta=timedelta(days=settings.LOGIN_TIME_DAYS),
+    )
 
     try:
-        refresh_token = RefreshTokenModel.create(
-            user_id=user.id,
-            days_valid=settings.LOGIN_TIME_DAYS,
-            token=jwt_refresh_token
+        db.add(
+            RefreshTokenModel.create(
+                user_id=user.id,
+                days_valid=settings.LOGIN_TIME_DAYS,
+                token=jwt_refresh_token,
+            )
         )
-        db.add(refresh_token)
-        await db.flush()
         await db.commit()
-    except SQLAlchemyError:
+    except SQLAlchemyError as error:
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="An error occurred while processing the request.",
-        )
+        ) from error
 
-    jwt_access_token = jwt_manager.create_access_token({"user_id": user.id})
     return UserLoginResponseSchema(
-        access_token=jwt_access_token,
+        access_token=jwt_manager.create_access_token({"user_id": user.id}),
         refresh_token=jwt_refresh_token,
     )
-RefreshResponseSchema(access_token=new_access_token)

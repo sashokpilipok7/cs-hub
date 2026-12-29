@@ -3,7 +3,6 @@ from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 from sqlalchemy import (
-    Boolean,
     DateTime,
     Enum,
     ForeignKey,
@@ -11,7 +10,6 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
-    true,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -42,21 +40,12 @@ class UserModel(Base):
         server_default=UserRoleEnum.ADMIN.name,
         nullable=False,
     )
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, default=True, server_default=true(), nullable=False
-    )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
-    )
-
-    activation_token: Mapped[Optional["ActivationTokenModel"]] = relationship(
-        "ActivationTokenModel",
-        back_populates="user",
-        cascade="all, delete-orphan"
     )
 
     password_reset_token: Mapped[Optional["PasswordResetTokenModel"]] = relationship(
@@ -74,7 +63,7 @@ class UserModel(Base):
 
     @classmethod
     def create(cls, first_name: str, last_name: str, email: str, raw_password: str) -> "UserModel":
-        user = cls(first_name=first_name, last_name=last_name, email=email, is_active=True)
+        user = cls(first_name=first_name, last_name=last_name, email=email)
         user.password = raw_password
         return user
 
@@ -107,17 +96,6 @@ class TokenBaseModel(Base):
     )
 
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-
-
-class ActivationTokenModel(TokenBaseModel):
-    __tablename__ = "activation_tokens"
-
-    user: Mapped[UserModel] = relationship("UserModel", back_populates="activation_token")
-
-    __table_args__ = (UniqueConstraint("user_id"),)
-
-    def __repr__(self):
-        return f"<ActivationTokenModel(id={self.id}, token={self.token}, expires_at={self.expires_at})>"
 
 
 class PasswordResetTokenModel(TokenBaseModel):
