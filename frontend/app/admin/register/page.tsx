@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import AuthCard from "@/components/authCard";
-import RegisterForm from "@/components/registerForm";
+import RegisterForm from "@/app/admin/register/components/registerForm";
 import { routes } from "@/constants";
 
 export const metadata: Metadata = { title: "Реєстрація | CS-HUB" };

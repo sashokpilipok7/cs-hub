@@ -15,11 +15,11 @@ import {
   TextInput,
 } from "@mantine/core";
 import {
-  getAuthErrorMessage,
   validateNewPassword,
   validateRequired,
   validateUniversityEmail,
 } from "@/lib/auth";
+import { getAuthErrorMessage } from "@/lib/errors";
 import { FACULTIES, routes, UNIVERSITY_EMAIL_DOMAIN } from "@/constants";
 
 import styles from "./style.module.css";

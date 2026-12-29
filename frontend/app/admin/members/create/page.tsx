@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import MemberCreateForm from "@/components/memberCreateForm";
+import MemberCreateForm from "@/app/admin/members/components/memberCreateForm";
 
-export const metadata: Metadata = { title: "Новий учасник | CS-HUB" };
+export const metadata: Metadata = { title: "Створити нового учасника, CS-HUB" };
 
 export default function MemberCreatePage() {
   return <MemberCreateForm />;

@@ -99,25 +99,13 @@ export function filterMembers(
 }
 
 export const validatePastDate = (value: string): string | null =>
-  value && new Date(value) > new Date() ? "Дата не може бути в майбутньому" : null;
+  value && new Date(value) > new Date()
+    ? "Дата не може бути в майбутньому"
+    : null;
 
 export function validateImageUrl(value: string): string | null {
   const url = value.trim();
   return !url || (/^https?:\/\//i.test(url) && URL.canParse(url))
     ? null
     : "Некоректне посилання";
-}
-
-const MEMBER_ERROR_MESSAGES: Record<number, string> = {
-  400: "Обрана роль, статус або гурток більше не існує. Оновіть сторінку",
-  409: "Учасник із таким email вже існує",
-  422: "Перевірте правильність заповнення полів",
-};
-
-export function getMemberErrorMessage(error: unknown): string {
-  const status = isAxiosError(error) ? error.response?.status : undefined;
-  return (
-    (status && MEMBER_ERROR_MESSAGES[status]) ||
-    "Не вдалося створити учасника. Спробуйте пізніше"
-  );
 }

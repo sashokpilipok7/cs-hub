@@ -43,7 +43,6 @@
   font-size: 12px;
 }
 
-/* Rendered in a portal, so it would inherit the site's white body text. */
 .dropdown {
   border-color: var(--border-light);
   background-color: var(--surface);
@@ -54,15 +53,16 @@
   height: 40px;
   padding: 0 20px;
   border-radius: 4px;
-  background-color: var(--primary-blue);
+  background-color: var(--status-graduate);
   color: var(--surface);
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
   transition: background-color 0.3s;
+  cursor: pointer;
 
   &:hover {
-    background-color: var(--primary-blue-hover);
+    background-color: var(--status-graduate-hover);
     color: var(--surface);
   }
 }

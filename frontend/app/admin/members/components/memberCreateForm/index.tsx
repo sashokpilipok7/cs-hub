@@ -16,22 +16,20 @@ import {
 } from "@mantine/core";
 import { isAxiosError } from "axios";
 import AdminPage from "@/components/adminPage";
-import {
-  MEMBER_ROLE_LABELS,
-  MEMBER_STATUS_LABELS,
-  routes,
-} from "@/constants";
+import { MEMBER_ROLE_LABELS, MEMBER_STATUS_LABELS, routes } from "@/constants";
 import { api_hub } from "@/lib/api";
 import { validateEmail, validateRequired } from "@/lib/auth";
 import {
-  getMemberErrorMessage,
   validateImageUrl,
   validatePastDate,
-  type ClubOut,
   type MemberCreate,
+  type ClubOut,
   type MemberRoleOut,
   type MemberStatusOut,
 } from "@/lib/members";
+import { getMemberErrorMessage } from "@/lib/errors";
+import { transformItemsToOptions, findItemIdByName } from "@/lib/transform";
+
 import styles from "./style.module.css";
 
 interface MemberFormValues {
@@ -55,28 +53,18 @@ interface FormOptions {
 
 const EMPTY_OPTIONS: FormOptions = { clubs: [], roles: [], statuses: [] };
 
-const toOptions = <T extends { id: number }>(
-  items: T[],
-  getLabel: (item: T) => string,
-) => items.map((item) => ({ value: String(item.id), label: getLabel(item) }));
-
-const findId = <T extends { id: number; name: string }>(
-  items: T[],
-  name: T["name"],
-) => items.find((item) => item.name === name)?.id.toString() ?? null;
-
-const toPayload = (values: MemberFormValues): MemberCreate => ({
-  first_name: values.firstName.trim(),
-  last_name: values.lastName.trim(),
-  middle_name: values.middleName.trim() || null,
-  email: values.email.trim().toLowerCase(),
-  birth_date: values.birthDate || null,
-  join_date: values.joinDate || null,
-  cover_image_url: values.coverImageUrl.trim() || null,
-  role_id: Number(values.roleId),
-  status_id: Number(values.statusId),
-  club_id: values.clubId ? Number(values.clubId) : null,
-});
+const initialFormValues: MemberFormValues = {
+  firstName: "",
+  lastName: "",
+  middleName: "",
+  email: "",
+  birthDate: "",
+  joinDate: "",
+  coverImageUrl: "",
+  roleId: null,
+  statusId: null,
+  clubId: null,
+};
 
 export default function MemberCreateForm() {
   const router = useRouter();
@@ -85,18 +73,7 @@ export default function MemberCreateForm() {
   const [hasLoadError, setHasLoadError] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const form = useForm<MemberFormValues>({
-    initialValues: {
-      firstName: "",
-      lastName: "",
-      middleName: "",
-      email: "",
-      birthDate: "",
-      joinDate: "",
-      coverImageUrl: "",
-      roleId: null,
-      statusId: null,
-      clubId: null,
-    },
+    initialValues: initialFormValues,
     validate: {
       firstName: validateRequired,
       lastName: validateRequired,
@@ -120,8 +97,8 @@ export default function MemberCreateForm() {
       .then(([{ data: clubs }, { data: roles }, { data: statuses }]) => {
         setOptions({ clubs, roles, statuses });
         setValues((values) => ({
-          roleId: values.roleId ?? findId(roles, "member"),
-          statusId: values.statusId ?? findId(statuses, "active"),
+          roleId: values.roleId ?? findItemIdByName(roles, "member"),
+          statusId: values.statusId ?? findItemIdByName(statuses, "active"),
         }));
         setHasLoadError(false);
       })
@@ -136,9 +113,20 @@ export default function MemberCreateForm() {
 
   async function handleSubmit(values: MemberFormValues) {
     setError(null);
+    const payload: MemberCreate = {
+      first_name: values.firstName.trim(),
+      last_name: values.lastName.trim(),
+      middle_name: values.middleName.trim() || null,
+      email: values.email.trim().toLowerCase(),
+      birth_date: values.birthDate || null,
+      join_date: values.joinDate || null,
+      cover_image_url: values.coverImageUrl.trim() || null,
+      role_id: Number(values.roleId),
+      status_id: Number(values.statusId),
+      club_id: values.clubId ? Number(values.clubId) : null,
+    };
     try {
-      await api_hub.post("/members", toPayload(values));
-      // Next.js keeps the visited page state, so clear it before leaving.
+      await api_hub.post("/members", payload);
       form.reset();
       router.push(routes.adminMembers);
     } catch (err) {
@@ -193,7 +181,7 @@ export default function MemberCreateForm() {
             <TextInput
               label="Email"
               type="email"
-              placeholder="name@example.com"
+              placeholder="surname@kpnu.edu.ua"
               required
               maxLength={255}
               {...form.getInputProps("email")}
@@ -213,7 +201,7 @@ export default function MemberCreateForm() {
               placeholder="Оберіть роль"
               required
               allowDeselect={false}
-              data={toOptions(
+              data={transformItemsToOptions(
                 options.roles,
                 ({ name }) => MEMBER_ROLE_LABELS[name],
               )}
@@ -224,7 +212,7 @@ export default function MemberCreateForm() {
               placeholder="Оберіть статус"
               required
               allowDeselect={false}
-              data={toOptions(
+              data={transformItemsToOptions(
                 options.statuses,
                 ({ name }) => MEMBER_STATUS_LABELS[name],
               )}
@@ -234,7 +222,7 @@ export default function MemberCreateForm() {
               label="Гурток"
               placeholder="Без гуртка"
               clearable
-              data={toOptions(options.clubs, ({ name }) => name)}
+              data={transformItemsToOptions(options.clubs, ({ name }) => name)}
               {...form.getInputProps("clubId")}
             />
             <TextInput

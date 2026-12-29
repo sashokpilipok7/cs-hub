@@ -4,11 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import {
-  getAuthErrorMessage,
-  validateEmail,
-  validateRequired,
-} from "@/lib/auth";
+import { validateEmail, validateRequired } from "@/lib/auth";
+import { getAuthErrorMessage } from "@/lib/errors";
 import { routes } from "@/constants";
 import styles from "./style.module.css";
 
@@ -33,7 +30,7 @@ export default function LoginForm() {
         500,
       );
       form.reset();
-      router.push(routes.admin);
+      router.push(routes.adminMembers);
     } catch (err) {
       setError(getAuthErrorMessage(err));
     }

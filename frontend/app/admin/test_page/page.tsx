@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import MemberCreateForm from "@/components/memberCreateForm";
-import MemberListPage from "@/components/memberListPage";
+import MemberCreateForm from "@/app/admin/members/components/memberCreateForm";
+import MemberListPage from "@/app/admin/members/components/memberListPage";
 import LoginPage from "../login/page";
 import RegisterPage from "../register/page";
 

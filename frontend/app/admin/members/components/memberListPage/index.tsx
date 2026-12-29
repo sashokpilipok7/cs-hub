@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Alert, Button } from "@mantine/core";
 import AdminPage from "@/components/adminPage";
-import MemberListFilter from "@/components/memberListFilter";
-import MemberTable from "@/components/memberTable";
+import MemberListFilter from "@/app/admin/members/components/memberListFilter";
+import MemberTable from "@/app/admin/members/components/memberTable";
 import { api_hub } from "@/lib/api";
 import {
   filterMembers,
