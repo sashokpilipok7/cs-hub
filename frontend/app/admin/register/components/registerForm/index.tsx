@@ -20,7 +20,8 @@ import {
   validateUniversityEmail,
 } from "@/lib/auth";
 import { getAuthErrorMessage } from "@/lib/errors";
-import { FACULTIES, routes, UNIVERSITY_EMAIL_DOMAIN } from "@/constants";
+import { CLUBS, routes, UNIVERSITY_EMAIL_DOMAIN } from "@/constants";
+import { api_hub } from "@/lib/api";
 
 import styles from "./style.module.css";
 
@@ -29,7 +30,6 @@ interface RegisterFormValues {
   lastName: string;
   email: string;
   password: string;
-  faculty: string | null;
   club: string;
   inviteCode: string;
 }
@@ -43,7 +43,6 @@ export default function RegisterForm() {
       lastName: "",
       email: "",
       password: "",
-      faculty: null,
       club: "",
       inviteCode: "",
     },
@@ -52,7 +51,6 @@ export default function RegisterForm() {
       lastName: validateRequired,
       email: validateUniversityEmail,
       password: validateNewPassword,
-      faculty: validateRequired,
       club: validateRequired,
       inviteCode: validateRequired,
     },
@@ -60,30 +58,19 @@ export default function RegisterForm() {
 
   useLayoutEffect(() => () => setIsRegistered(false), []);
 
-  const { faculty } = form.values;
-  const clubs = FACULTIES.find(({ value }) => value === faculty)?.clubs ?? [];
-
-  function handleFacultyChange(value: string | null) {
-    form.setFieldValue("faculty", value);
-    form.setFieldValue("club", "");
-  }
-
   async function handleSubmit(values: RegisterFormValues) {
-    if (!values.faculty) return;
     setError(null);
     try {
-      await setTimeout(
-        () => ({
-          first_name: values.firstName.trim(),
-          last_name: values.lastName.trim(),
-          email: values.email.trim().toLowerCase(),
-          password: values.password,
-          faculty: values.faculty,
-          club: values.club.trim(),
-          invite_code: values.inviteCode.trim() || null,
-        }),
-        500,
-      );
+      const payload = {
+        first_name: values.firstName.trim(),
+        last_name: values.lastName.trim(),
+        email: values.email.trim().toLowerCase(),
+        password: values.password,
+        club: values.club.trim(),
+        invite_code: values.inviteCode.trim() || null,
+      };
+      await api_hub.post("/register", payload);
+      // await setTimeout(() => payload, 500);
       form.reset();
       setIsRegistered(true);
     } catch (err) {
@@ -136,20 +123,10 @@ export default function RegisterForm() {
           autoComplete="new-password"
           {...form.getInputProps("password")}
         />
-        <Select
-          label="Факультет"
-          placeholder="Оберіть факультет"
-          data={FACULTIES}
-          {...form.getInputProps("faculty")}
-          onChange={handleFacultyChange}
-        />
         <Autocomplete
           label="Гурток"
-          placeholder={
-            faculty ? "Оберіть або введіть назву" : "Спершу оберіть факультет"
-          }
-          data={clubs}
-          disabled={!faculty}
+          placeholder={"Оберіть або введіть назву"}
+          data={CLUBS}
           {...form.getInputProps("club")}
         />
         <TextInput

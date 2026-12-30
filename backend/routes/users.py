@@ -38,7 +38,9 @@ async def register(
             detail="A user with this email already exists.",
         )
 
-    # bcrypt is CPU-heavy, so keep it off the event loop.
+    if user_data.invite_code != 11022001:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Wrong invite code")
+
     user = await run_in_threadpool(
         UserModel.create,
         first_name=user_data.first_name,
@@ -87,7 +89,6 @@ async def login_user(
             detail="Invalid email or password.",
         )
 
-    # "jti" keeps tokens unique when a user logs in twice within the same second.
     jwt_refresh_token = jwt_manager.create_refresh_token(
         {"user_id": user.id, "jti": generate_secure_token()},
         expires_delta=timedelta(days=settings.LOGIN_TIME_DAYS),

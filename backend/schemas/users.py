@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, PositiveInt
 
 from database.models import UserRoleEnum
 
@@ -24,6 +24,7 @@ class UserRegistrationRequestSchema(UserEmailBase):
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     password: NewPassword
+    invite_code: PositiveInt
 
 
 class UserRegistrationResponseSchema(BaseModel):
