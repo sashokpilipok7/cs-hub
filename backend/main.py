@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import joinedload, selectinload
+from sqlalchemy.orm import defer, joinedload, selectinload
 
 from database import get_db
 from database.models import (
@@ -47,22 +47,36 @@ async def health_check(db: AsyncSession = Depends(get_db)):
     return {"status": "ok"}
 
 
-@app.get("/members", response_model=list[MemberDetailOut])
-async def get_members(db: AsyncSession = Depends(get_db), token: str = Depends(get_token), jwt_manager: JWTAuthManager = Depends(get_jwt_auth_manager)):
-    await check_is_authorized(token, jwt_manager, db)
-    members = await db.scalars(
-        select(MemberModel)
-        .options(
+async def fetch_members(db: AsyncSession, is_private: bool = False) -> list[MemberModel]:
+    if is_private:
+        options = (
             joinedload(MemberModel.roles),
             joinedload(MemberModel.statuses),
             selectinload(MemberModel.projects),
             selectinload(MemberModel.skills),
             selectinload(MemberModel.languages),
         )
-        .order_by(MemberModel.id)
+    else:
+        options = (
+            defer(MemberModel.email, raiseload=True),
+            defer(MemberModel.birth_date, raiseload=True),
+        )
+    members = await db.scalars(
+        select(MemberModel).options(*options).order_by(MemberModel.id)
     )
 
     return members.all()
+
+
+@app.get("/members", response_model=list[MemberDetailOut])
+async def get_members(db: AsyncSession = Depends(get_db), token: str = Depends(get_token), jwt_manager: JWTAuthManager = Depends(get_jwt_auth_manager)):
+    await check_is_authorized(token, jwt_manager, db)
+    return await fetch_members(db, is_private=True)
+
+
+@app.get("/members_public", response_model=list[MemberPublicOut])
+async def get_members_public(db: AsyncSession = Depends(get_db)):
+    return await fetch_members(db)
 
 
 @app.post(
@@ -70,8 +84,9 @@ async def get_members(db: AsyncSession = Depends(get_db), token: str = Depends(g
     response_model=MemberPublicOut,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_member(payload: MemberCreate, db: AsyncSession = Depends(get_db)):
-    # Without explicit ids a new member defaults to the "member" role and "active" status.
+async def create_member(payload: MemberCreate, db: AsyncSession = Depends(get_db), token: str = Depends(get_token), jwt_manager: JWTAuthManager = Depends(get_jwt_auth_manager)):
+    await check_is_authorized(token, jwt_manager, db)
+
     role_id = await db.scalar(
         select(MemberRoleModel.id).where(
             MemberRoleModel.name == MemberRoleEnum.MEMBER
